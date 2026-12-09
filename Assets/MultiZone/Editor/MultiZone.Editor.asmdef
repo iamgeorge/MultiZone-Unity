@@ -1,0 +1,28 @@
+{
+    "name": "MultiZone.Editor",
+    "rootNamespace": "MultiZone.EditorTools",
+    "references": [
+        "MultiZone.Runtime",
+        "Unity.PolySpatial",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
+        "Unity.InputSystem",
+        "Unity.XR.CoreUtils.Editor",
+        "Unity.XR.Management",
+        "Unity.XR.Management.Editor",
+        "Unity.XR.VisionOS.Editor",
+        "Unity.XR.ARFoundation",
+        "Unity.XR.Hands"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

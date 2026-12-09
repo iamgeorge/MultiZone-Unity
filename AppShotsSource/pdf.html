@@ -1,0 +1,195 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>PDF Reader</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1520px;height:832px;overflow:hidden;background:#fff;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1f1f1f;font-size:12px}
+.top{height:52px;background:#f6f6f7;border-bottom:1px solid #dcdcdf;display:flex;align-items:center;gap:12px;padding:0 14px;position:relative}
+.dots{display:flex;gap:8px;margin-right:6px}
+.dots i{width:12px;height:12px;border-radius:50%;display:block}
+.tb{display:flex;align-items:center;gap:2px}
+.ib{width:30px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:#555}
+.ib.on{background:#e2e2e6}
+.sep{width:1px;height:22px;background:#d4d4d8;margin:0 6px}
+.fld{border:1px solid #d0d0d5;background:#fff;border-radius:6px;padding:4px 8px;font-size:12px;color:#333}
+.sw{width:16px;height:16px;border-radius:50%;display:block;border:1px solid rgba(0,0,0,.15)}
+.main{display:flex;height:780px}
+.thumbs{width:176px;background:#f1f1f3;border-right:1px solid #dcdcdf;padding:12px 0;display:flex;flex-direction:column;align-items:center;gap:6px;overflow:hidden}
+.th{width:112px;height:145px;flex:none;overflow:hidden;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);padding:9px 8px;display:flex;gap:5px;flex-wrap:wrap;align-content:flex-start;position:relative}
+.th.sel{outline:3px solid #2f6fed;outline-offset:3px}
+.tn{font-size:11px;color:#666;margin:6px 0 10px}
+.th .col{width:45px;display:flex;flex-direction:column;gap:2.2px}
+.th .col i{display:block;height:1.6px;background:#c8c8cc}
+.th .full{width:100%;display:flex;flex-direction:column;align-items:center;gap:2.5px;margin-bottom:3px}
+.th .full i{display:block;height:2px;background:#9a9aa0}
+.th .fig{height:30px;background:#e6e9f0;border:1px solid #d5d9e3;margin:2px 0}
+.th .hl{background:#f5d94a!important}
+.th .hg{background:#8fd694!important}
+.view{flex:1;background:#7d7f85;position:relative;overflow:hidden;display:flex;justify-content:center}
+.page{position:absolute;top:16px;left:50%;margin-left:-404px;width:808px;height:1046px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);padding:34px 62px 0;font-family:"Times New Roman",Times,serif;color:#111}
+.run{display:flex;justify-content:space-between;font-size:10px;color:#444;font-family:"Times New Roman",Times,serif;margin-bottom:16px}
+.ptitle{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:23px;font-weight:700;text-align:center;line-height:1.2;margin-bottom:14px;letter-spacing:-.2px}
+.authors{display:flex;justify-content:space-between;text-align:center;font-size:12px;line-height:1.35;margin-bottom:16px}
+.authors b{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:12.5px;font-weight:500;display:block}
+.cols{display:flex;gap:24px}
+.c{width:330px;font-size:11.6px;line-height:14.4px;text-align:justify;hyphens:auto}
+.c h3{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.3px;margin:2px 0 4px;text-align:left}
+.c p{margin-bottom:0}
+.c p+p{text-indent:12px}
+.c .ccs{font-size:10.6px;line-height:13.2px}
+.c .ccs b{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:10.6px}
+mark{background:rgba(250,214,40,.55);color:inherit;padding:1px 0}
+mark.gr{background:rgba(110,210,120,.5)}
+mark.pk{background:rgba(255,140,180,.45)}
+.pin{position:absolute;width:18px;height:18px;border-radius:3px;background:#f5c518;box-shadow:0 1px 2px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center}
+.pin:after{content:"";width:9px;height:7px;border:1.5px solid #6b5400;border-radius:1.5px}
+.zoomhud{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);background:rgba(40,40,44,.85);color:#eee;border-radius:16px;padding:6px 14px;font-size:11.5px;display:flex;gap:14px;align-items:center}
+.notes{width:300px;border-left:1px solid #dcdcdf;background:#fafafb;display:flex;flex-direction:column}
+.list{flex:1;min-height:0;overflow:hidden;padding-bottom:10px}
+.nh{height:42px;display:flex;align-items:center;padding:0 14px;gap:8px;border-bottom:1px solid #e6e6e9}
+.nh b{font-size:13px}
+.seg{display:flex;background:#ececef;border-radius:6px;padding:2px;font-size:11px;margin-left:auto}
+.seg span{padding:3px 8px;border-radius:5px;color:#555}
+.seg .on{background:#fff;color:#111;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.ann{margin:8px 12px 0;background:#fff;border:1px solid #e4e4e8;border-radius:8px;padding:8px 11px;display:flex;gap:9px}
+.ann .bar{width:4px;border-radius:2px;flex:none}
+.ann .q{font-family:"Times New Roman",Times,serif;font-size:12.5px;line-height:1.3;color:#333}
+.ann .n{font-size:12px;line-height:1.38;margin-top:5px;color:#111}
+.ann .meta{font-size:10.5px;color:#888;margin-top:5px;display:flex;gap:6px;align-items:center}
+.av{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:600;flex:none}
+.foot{margin-top:auto;border-top:1px solid #e6e6e9;padding:10px 12px;display:flex;gap:8px;align-items:center;font-size:12px}
+.btn{border:1px solid #d0d0d5;border-radius:6px;padding:5px 10px;background:#fff}
+.btn.pri{background:#2f6fed;color:#fff;border-color:#2f6fed}
+</style></head><body>
+<div class="top">
+ <div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+ <svg width="26" height="30" viewBox="0 0 26 30"><path d="M3 1h14l7 7v21H3z" fill="#e5483f"/><path d="M17 1v7h7" fill="#f6a39d"/><rect x="6" y="15" width="15" height="8" rx="1.5" fill="#fff"/><text x="13.5" y="21.6" font-size="6.4" font-weight="700" text-anchor="middle" fill="#e5483f" font-family="Helvetica">PDF</text></svg>
+ <div style="line-height:1.25"><div style="font-weight:600;font-size:13px">PDF Reader</div><div style="color:#666;font-size:11.5px">patel2025_group_accountability.pdf</div></div>
+ <div class="sep" style="margin-left:14px"></div>
+ <div class="tb">
+  <div class="ib on"><svg width="16" height="14"><rect x=".75" y=".75" width="14.5" height="12.5" rx="2" fill="none" stroke="#444" stroke-width="1.4"/><path d="M5.5 1v12" stroke="#444" stroke-width="1.4"/></svg></div>
+  <div class="ib"><svg width="16" height="14"><rect x=".75" y=".75" width="14.5" height="12.5" rx="2" fill="none" stroke="#555" stroke-width="1.4"/><path d="M10.5 1v12" stroke="#555" stroke-width="1.4"/></svg></div>
+ </div>
+ <div class="sep"></div>
+ <span class="fld" style="width:34px;text-align:center">1</span><span style="color:#555">of 14</span>
+ <div class="tb"><div class="ib">⌃</div><div class="ib">⌄</div></div>
+ <div class="sep"></div>
+ <div class="tb"><div class="ib" style="font-size:16px">−</div><span class="fld">125% ▾</span><div class="ib" style="font-size:16px">+</div></div>
+ <div class="sep"></div>
+ <div class="tb" style="gap:8px">
+  <div class="ib on" style="width:auto;padding:0 8px;gap:6px"><svg width="16" height="16"><path d="M3 13l2-5 6-6 3 3-6 6z" fill="#f5d94a" stroke="#444" stroke-width="1.2"/><path d="M2 15h12" stroke="#f5c518" stroke-width="2"/></svg><span style="font-size:12px;color:#333">Highlight</span></div>
+  <i class="sw" style="background:#f5d94a;outline:2px solid #2f6fed;outline-offset:1px"></i><i class="sw" style="background:#7ed38a"></i><i class="sw" style="background:#ff8fb5"></i><i class="sw" style="background:#7fb6ff"></i>
+ </div>
+ <div class="sep"></div>
+ <div class="tb">
+  <div class="ib"><svg width="16" height="16"><path d="M2 3h12v8H7l-3 3v-3H2z" fill="none" stroke="#555" stroke-width="1.4" stroke-linejoin="round"/></svg></div>
+  <div class="ib"><svg width="16" height="16"><path d="M3 13l1-3 7-7 2 2-7 7z" fill="none" stroke="#555" stroke-width="1.4"/></svg></div>
+  <div class="ib" style="font-weight:600;font-size:14px;font-family:Georgia,serif">T</div>
+ </div>
+ <span style="flex:1"></span>
+ <span class="fld" style="width:210px;color:#999;display:flex;gap:6px;align-items:center"><svg width="12" height="12"><circle cx="5" cy="5" r="4" fill="none" stroke="#999" stroke-width="1.4"/><path d="M8 8l3.5 3.5" stroke="#999" stroke-width="1.4"/></svg>Search in document</span>
+ <div class="ib"><svg width="16" height="16"><path d="M8 2v8M5 5l3-3 3 3" fill="none" stroke="#555" stroke-width="1.4"/><path d="M3 9v5h10V9" fill="none" stroke="#555" stroke-width="1.4"/></svg></div>
+</div>
+<div class="main">
+ <div class="thumbs">
+  <div class="th sel">
+   <div class="full"><i style="width:80%"></i><i style="width:55%"></i></div>
+   <div class="full" style="flex-direction:row;justify-content:space-between;gap:4px;margin-bottom:5px"><i style="width:18px;background:#bbb"></i><i style="width:18px;background:#bbb"></i><i style="width:18px;background:#bbb"></i><i style="width:18px;background:#bbb"></i></div>
+   <div class="col"><i></i><i></i><i class="hl"></i><i class="hl"></i><i></i><i class="hl"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="width:70%"></i></div>
+   <div class="col"><i style="width:60%;background:#999"></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="hg"></i><i class="hg"></i><i></i><i></i><i></i><i></i><i class="hg"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="width:50%"></i></div>
+  </div>
+  <div class="tn">1</div>
+  <div class="th">
+   <div class="col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="width:60%"></i><i style="width:50%;background:#999;margin-top:3px"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="width:55%;background:#999;margin-top:3px"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="width:40%"></i></div>
+  </div>
+  <div class="tn">2</div>
+  <div class="th">
+   <div class="fig" style="width:100%;height:44px;background:linear-gradient(90deg,#e6e9f0 0 30%,#fff 30% 34%,#dfe6f2 34% 66%,#fff 66% 70%,#e6e9f0 70%)"></div>
+   <div class="full" style="align-items:flex-start"><i class="hl" style="width:70%;height:1.6px"></i></div>
+   <div class="col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="width:60%"></i></div>
+   <div class="col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="width:70%"></i></div>
+  </div>
+  <div class="tn">3</div>
+  <div class="th">
+   <div class="col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><div class="fig"></div><i style="width:80%;background:#bbb"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i style="width:65%"></i></div>
+  </div>
+  <div class="tn">4</div>
+  <div class="th">
+   <div class="col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <div class="col"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="tn">5</div>
+ </div>
+
+ <div class="view">
+  <div class="page">
+   <div class="run"><span>CLT ’25, May 12 to 16, 2025, Portland, OR, USA</span><span>Patel et al.</span></div>
+   <div class="ptitle">Designing for Group Accountability<br>in Student Projects</div>
+   <div class="authors">
+    <div><b>Maya R. Patel</b>Northfield University<br>Department of Informatics<br>mpatel@northfield.edu</div>
+    <div><b>Daniel Okafor</b>Northfield University<br>School of Education<br>dokafor@northfield.edu</div>
+    <div><b>Hannah Lindqvist</b>Lakeshore Institute<br>of Technology<br>h.lindqvist@lakeshore-it.edu</div>
+    <div><b>Tomás Herrera</b>Northfield University<br>Department of Informatics<br>therrera@northfield.edu</div>
+   </div>
+   <div class="cols">
+    <div class="c">
+     <h3>ABSTRACT</h3>
+     <p>Student group projects are meant to teach collaboration, yet many students describe them as a source of stress and unfair grades. A common complaint is that it is unclear who is responsible for what, and that problems surface only near the deadline. We report on two studies. First, a four-week diary study with 31 students in 9 project groups traced how tasks were proposed, claimed, and dropped. Tasks agreed in meetings were rarely written down with a named owner, and <mark>38% of the tasks that were later missed had never been claimed by anyone.</mark> <mark>Students also avoided reminding peers directly, because it felt like policing their friends.</mark> Second, we built a lightweight task board with single owners and private-first reminders and deployed it with 14 groups for six weeks. Compared with control groups, groups using the board reported clearer responsibilities and fewer last-minute surprises, with <mark class="pk">no increase in perceived conflict.</mark> We discuss how to make responsibility visible without turning peers into supervisors.</p>
+     <p class="ccs" style="text-indent:0;margin-top:8px"><b>CCS CONCEPTS</b><br>• Human-centered computing → Empirical studies in collaborative and social computing; • Applied computing → Collaborative learning.</p>
+     <p class="ccs" style="text-indent:0;margin-top:6px"><b>KEYWORDS</b><br>group work, accountability, task assignment, reminders, higher education, peer pressure</p>
+     <p class="ccs" style="text-indent:0;margin-top:6px"><b>Reference Format:</b><br>Maya R. Patel, Daniel Okafor, Hannah Lindqvist, and Tomás Herrera. 2025. Designing for Group Accountability in Student Projects. In <i>Proceedings of the Conference on Collaboration and Learning Technologies (CLT ’25)</i>. 14 pages.</p>
+     <h3 style="margin-top:9px">1&nbsp;&nbsp;INTRODUCTION</h3>
+     <p>Group projects are a fixture of university courses in design, engineering, and the social sciences. Instructors assign them to give students practice in dividing work, negotiating roles, and delivering a shared result [4, 17]. Students, however, often remember them for something else: one member doing most of the work, a teammate who goes quiet for a week, and a frantic final night [9, 22].</p>
+     <p>Prior work has examined these problems mainly through grading, such as peer assessment schemes that adjust individual marks after the project ends [3, 26]. Such schemes act too late to change</p>
+    </div>
+    <div class="c">
+     <p style="text-indent:0">what happens during the project. Students learn that a task was dropped only when there is no time left to recover.</p>
+     <p>We argue that a core cause sits earlier, at the moment a task is agreed. In our diary data, tasks were usually agreed out loud, noted loosely in a group chat, and never tied to a single person. <mark class="gr">When everyone is vaguely responsible, nobody feels responsible, and nobody knows whom to ask.</mark></p>
+     <p>This paper makes three contributions. First, we describe how responsibility is formed and lost in student groups, based on a four-week diary study (N = 31). Second, we present a task board that <mark class="gr">gives every task exactly one visible owner and sends reminders to that owner before the rest of the group.</mark> Third, we report a six-week field deployment with 14 groups, showing clearer responsibility without a rise in conflict.</p>
+     <h3 style="margin-top:8px">2&nbsp;&nbsp;RELATED WORK</h3>
+     <p style="text-indent:0"><i>2.1&nbsp;&nbsp;Social loafing and free riding.</i> Social psychology has long described the tendency of people to put in less effort in groups than alone, known as social loafing [12]. The effect grows when individual contributions cannot be identified and shrinks when each person's part is visible to others [11, 14]. In student teams, free riding is sustained less by laziness than by ambiguity: members can say they did not know a task was theirs [8]. Contribution logs and individual reflection reports reduce free riding, but students often see them as surveillance [19, 30].</p>
+     <p style="text-indent:0;margin-top:3px"><i>2.2&nbsp;&nbsp;Tools for coordinating student teams.</i> General task managers support assignment, due dates, and reminders, yet student groups rarely adopt them for course projects [6, 24]. Setting up a shared space takes effort that no one is assigned to, and the group chat already holds the conversation. Course platforms offer group spaces but focus on the final submission rather than the work leading up to it [15]. A few research systems show each member's progress to the whole group [7, 21], which raises awareness but can also leave members who fall behind feeling exposed [21]. Our work differs in two ways. We focus on the moment a task is created, and we deliver reminders privately to the owner before anything becomes visible to the group.</p>
+     <p style="text-indent:0;margin-top:3px"><i>2.3&nbsp;&nbsp;Reminders and nudges.</i> Reminders are known to improve follow-through on personal tasks [2, 18], but reminders sent by a peer carry social weight. Prior studies found that students delay or soften such messages to protect friendships [10, 27], which</p>
+    </div>
+   </div>
+   <div class="pin" style="left:-26px;top:344px"></div>
+   <div class="pin" style="right:-26px;top:376px;background:#6fcf7c"></div>
+  </div>
+ </div>
+
+ <div class="notes">
+  <div class="nh"><b>Annotations</b><span style="color:#888;font-size:11.5px">7</span><div class="seg"><span class="on">All</span><span>Mine</span><span>Notes</span></div></div>
+  <div class="list">
+  <div class="ann"><div class="bar" style="background:#f5d94a"></div><div>
+   <div class="q">“38% of the tasks that were later missed had never been claimed by anyone.”</div>
+   <div class="n">Strong number for our intro. Carol, cite this in report section 1.</div>
+   <div class="meta"><span class="av" style="width:16px;height:16px;background:#c2410c;font-size:7.5px">AC</span>Alice Chen · p. 1 · 10:21 AM</div></div></div>
+  <div class="ann"><div class="bar" style="background:#f5d94a"></div><div>
+   <div class="q">“avoided reminding peers directly, because it felt like policing their friends.”</div>
+   <div class="n">Same thing we heard in our 12 interviews.</div>
+   <div class="meta"><span class="av" style="width:16px;height:16px;background:#c2410c;font-size:7.5px">AC</span>Alice Chen · p. 1 · 10:22 AM</div></div></div>
+  <div class="ann"><div class="bar" style="background:#ff8fb5"></div><div>
+   <div class="q">“no increase in perceived conflict.”</div>
+   <div class="n">Ask Prof. Lee if we can reuse their conflict scale for our usability test.</div>
+   <div class="meta"><span class="av" style="width:16px;height:16px;background:#7c3aed;font-size:7.5px">CD</span>Carol Diaz · p. 1 · Dec 6</div></div></div>
+  <div class="ann"><div class="bar" style="background:#7ed38a"></div><div>
+   <div class="q">“When everyone is vaguely responsible, nobody feels responsible, and nobody knows whom to ask.”</div>
+   <div class="meta"><span class="av" style="width:16px;height:16px;background:#c2410c;font-size:7.5px">AC</span>Alice Chen · p. 1 · 10:23 AM</div></div></div>
+  <div class="ann"><div class="bar" style="background:#7ed38a"></div><div>
+   <div class="q">“gives every task exactly one visible owner and sends reminders to that owner before the rest of the group.”</div>
+   <div class="n">Very close to StudyBuddy. In related work, say how we differ: class code join, phone first, share sheet.</div>
+   <div class="meta"><span class="av" style="width:16px;height:16px;background:#c2410c;font-size:7.5px">AC</span>Alice Chen · p. 1 · 10:24 AM</div></div></div>
+  <div class="ann"><div class="bar" style="background:#f5d94a"></div><div>
+   <div class="q">Figure 2: Task states over a 4-week project</div>
+   <div class="n">Could redraw this for slide 3?</div>
+   <div class="meta"><span class="av" style="width:16px;height:16px;background:#1d4ed8;font-size:7.5px">BK</span>Bob Kim · p. 3 · Dec 5</div></div></div>
+  <div class="ann"><div class="bar" style="background:#7fb6ff"></div><div>
+   <div class="q">Table 3: Survey items on clarity of responsibility (7-point scale)</div>
+   <div class="n">Possible questions for our usability survey.</div>
+   <div class="meta"><span class="av" style="width:16px;height:16px;background:#c2410c;font-size:7.5px">AC</span>Alice Chen · p. 9 · Dec 4</div></div></div>
+  </div>
+  <div class="foot"><span class="btn">Export notes</span><span class="btn pri">Share with Team 4</span><span style="margin-left:auto;color:#888;font-size:11px">Synced</span></div>
+ </div>
+</div>
+</body></html>

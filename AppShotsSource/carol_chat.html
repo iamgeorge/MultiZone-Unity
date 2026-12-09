@@ -1,0 +1,82 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Chat</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1520px;height:832px;overflow:hidden;background:#fff;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1d1c1d;font-size:14px}
+.top{height:40px;background:#3f0e40;display:flex;align-items:center;justify-content:center}
+.srch{width:600px;height:26px;border-radius:6px;background:#5d3a5e;color:#d9c8d9;font-size:12.5px;display:flex;align-items:center;padding:0 10px}
+.main{display:flex;height:792px}
+.rail{width:64px;background:#3f0e40;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:10px}
+.ws{width:36px;height:36px;border-radius:9px;background:#fff;color:#3f0e40;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
+.ri{color:#e3d4e3;font-size:10px;text-align:center}
+.ri b{display:block;width:36px;height:36px;border-radius:9px;background:#5d3a5e;margin:0 auto 3px;line-height:36px;font-size:16px;font-weight:400}
+.side{width:260px;background:#4a154b;color:#d7c6d7;padding:10px 0;font-size:14px}
+.side .ws-name{color:#fff;font-weight:800;font-size:17px;padding:4px 16px 12px}
+.ch{padding:4px 16px 4px 26px;display:flex;align-items:center;gap:8px}
+.ch.on{background:#1164a3;color:#fff}
+.ch.b{color:#fff;font-weight:700}
+.sec{padding:12px 16px 4px;font-size:13px}
+.av{border-radius:8px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex:none}
+.conv{flex:1;display:flex;flex-direction:column;min-width:0}
+.ch-h{height:50px;border-bottom:1px solid #ddd;display:flex;align-items:center;padding:0 20px;gap:10px}
+.ch-h b{font-size:17px}
+.tabs{height:34px;border-bottom:1px solid #ddd;display:flex;gap:18px;padding:0 20px;font-size:13px;color:#616061;align-items:center}
+.msgs{flex:1;overflow:hidden;padding:4px 0}
+.day{text-align:center;margin:8px 0;position:relative}
+.day span{border:1px solid #ddd;border-radius:12px;padding:3px 14px;font-size:12.5px;font-weight:700;background:#fff;position:relative;z-index:1}
+.day:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid #ddd}
+.m{display:flex;gap:10px;padding:5px 20px}
+.m .n{font-weight:800;font-size:14.5px}
+.m .tm{color:#616061;font-size:12px;margin-left:6px}
+.m .tx{line-height:1.45;margin-top:1px}
+.cont{padding:2px 20px 2px 70px;line-height:1.45}
+.react{display:inline-flex;gap:4px;align-items:center;border:1px solid #ddd;border-radius:12px;padding:1px 8px;font-size:12px;margin-top:4px;margin-right:4px;background:#f8f8f8}
+.react.me{border-color:#1d9bd1;background:#e8f5fa}
+.ment{background:#e8f5fa;color:#1264a3;padding:0 2px;border-radius:3px}
+.thread{color:#1264a3;font-size:13px;font-weight:700;margin-top:4px;display:flex;gap:6px;align-items:center}
+.file{border:1px solid #ddd;border-radius:8px;padding:8px 12px;display:inline-flex;gap:10px;align-items:center;margin-top:6px;font-size:13px}
+.input{margin:0 20px 16px;border:1px solid #bbb;border-radius:8px;height:86px;display:flex;flex-direction:column}
+.input .tb{height:32px;background:#f8f8f8;border-radius:8px 8px 0 0;display:flex;gap:14px;align-items:center;padding:0 12px;color:#777;font-size:13px}
+.input .ph{flex:1;padding:8px 12px;color:#888}
+.typing{font-size:12px;color:#616061;padding:0 20px 4px;height:18px}
+</style></head><body>
+<div class="top"><div class="srch">🔍 Search HCI 305 Team 4</div></div>
+<div class="main">
+ <div class="rail"><div class="ws">T4</div><div class="ri"><b>⌂</b>Home</div><div class="ri"><b>💬</b>DMs</div><div class="ri"><b>🔔</b>Activity</div><div class="ri"><b>⋯</b>More</div></div>
+ <div class="side">
+  <div class="ws-name">HCI 305 Team 4 ⌄</div>
+  <div class="ch">💬 Threads</div><div class="ch">@ Mentions</div><div class="ch">🔖 Saved</div>
+  <div class="sec">▾ Channels</div>
+  <div class="ch"># general</div>
+  <div class="ch on"># team4</div>
+  <div class="ch b"># demo-build <span style="margin-left:auto;background:#cd2553;color:#fff;border-radius:9px;font-size:11px;padding:0 6px">2</span></div>
+  <div class="ch"># interviews</div>
+  <div class="ch"># random</div>
+  <div class="sec">▾ Direct messages</div>
+  <div class="ch"><span class="av" style="width:20px;height:20px;background:#c2410c;font-size:9px;border-radius:5px">AC</span>Alice Chen</div>
+  <div class="ch b"><span class="av" style="width:20px;height:20px;background:#1d4ed8;font-size:9px;border-radius:5px">BK</span>Bob Kim</div>
+  <div class="ch"><span class="av" style="width:20px;height:20px;background:#0f766e;font-size:9px;border-radius:5px">PN</span>Priya Nair (TA)</div>
+  <div class="ch"><span class="av" style="width:20px;height:20px;background:#7c3aed;font-size:9px;border-radius:5px">CD</span>Carol Diaz <span style="opacity:.6">you</span></div>
+  <div class="sec">▾ Apps</div>
+  <div class="ch">🤖 StudyBuddy bot</div>
+ </div>
+ <div class="conv">
+  <div class="ch-h"><b># team4</b><span style="color:#616061;font-size:13px">Final project: StudyBuddy · presentation Sat Dec 12</span><span style="margin-left:auto;display:flex;gap:-4px"><span class="av" style="width:24px;height:24px;background:#c2410c;font-size:9px;border-radius:6px">AC</span><span class="av" style="width:24px;height:24px;background:#1d4ed8;font-size:9px;border-radius:6px;margin-left:-4px">BK</span><span class="av" style="width:24px;height:24px;background:#7c3aed;font-size:9px;border-radius:6px;margin-left:-4px">CD</span></span><span style="color:#616061;font-size:13px">3</span></div>
+  <div class="tabs"><span style="color:#1d1c1d;font-weight:700;border-bottom:2px solid #1d1c1d;padding:8px 0">💬 Messages</span><span>📄 Files</span><span>📌 Pinned 2</span><span>＋</span></div>
+  <div class="msgs">
+   <div class="day"><span>Sunday, December 6th</span></div>
+   <div class="m"><span class="av" style="width:38px;height:38px;background:#c2410c;font-size:13px">AC</span><div><span class="n">Alice Chen</span><span class="tm">8:47 PM</span><div class="tx">Slides 1 to 8 are done in StudyBuddy_final_v3. Design goals slide still needs the P3 quote, <span class="ment">@Carol Diaz</span> can you paste the exact wording?</div></div></div>
+   <div class="m"><span class="av" style="width:38px;height:38px;background:#7c3aed;font-size:13px">CD</span><div><span class="n">Carol Diaz</span><span class="tm">9:02 PM</span><div class="tx">Done, it's in the comment on slide 6. I'm taking Problem, Interviews, and What we learned. Alice does Design, Bob does the demo. Same as the outline.</div><span class="react me">👍 2</span><span class="react">✅ 1</span></div></div>
+   <div class="day"><span>Today</span></div>
+   <div class="m"><span class="av" style="width:38px;height:38px;background:#1d4ed8;font-size:13px">BK</span><div><span class="n">Bob Kim</span><span class="tm">9:14 AM</span><div class="tx">Pushed build 41 to the lab iPad. Class code CS305 works again. I'll record a backup video of the demo tonight in case the Wi-Fi is bad on Saturday.</div><div class="file"><svg width="26" height="30" viewBox="0 0 26 30"><rect x="1" y="1" width="24" height="28" rx="3" fill="#e0e7ff" stroke="#4f46e5"/><path d="M10 10l8 5-8 5z" fill="#4f46e5"/></svg><div><b>demo_take1.mov</b><br><span style="color:#616061;font-size:12px">Video · 38 MB</span></div></div><div class="thread"><span class="av" style="width:20px;height:20px;background:#c2410c;font-size:8px;border-radius:5px">AC</span>3 replies <span style="color:#616061;font-weight:400">Last reply 9:40 AM</span></div></div></div>
+   <div class="m"><span class="av" style="width:38px;height:38px;background:#c2410c;font-size:13px">AC</span><div><span class="n">Alice Chen</span><span class="tm">10:05 AM</span><div class="tx">Can we do a full rehearsal Thursday at 4 in B214? I booked it. We should time the whole talk once with the demo live, I have a feeling we're running long.</div><span class="react">🙋 2</span></div></div>
+   <div class="m"><span class="av" style="width:38px;height:38px;background:#1d4ed8;font-size:13px">BK</span><div><span class="n">Bob Kim</span><span class="tm">10:11 AM</span><div class="tx">Thursday works. I'm planning the demo around the slot in the syllabus, so it should be fine?</div></div></div>
+   <div class="cont">Also <span class="ment">@Alice Chen</span> long press is in PR #48 now, can you review before tonight</div>
+   <div class="m"><span class="av" style="width:38px;height:38px;background:#7c3aed;font-size:13px">CD</span><div><span class="n">Carol Diaz</span><span class="tm">10:26 AM</span><div class="tx">Sounds good. Let's time each section on its own too, so we know what to cut if we have to.</div></div></div>
+   <div class="m"><span class="av" style="width:38px;height:38px;background:#c2410c;font-size:13px">AC</span><div><span class="n">Alice Chen</span><span class="tm">10:31 AM</span><div class="tx">For questions: I take design questions, Bob takes anything technical, Carol takes interviews and method. Ok?</div></div></div>
+  </div>
+  <div class="typing"><b>Bob Kim</b> is typing…</div>
+  <div class="input"><div class="tb"><b>B</b><i>I</i><s>S</s><span>🔗</span><span>≡</span><span>1≡</span><span>&lt;/&gt;</span></div><div class="ph">Message #team4</div></div>
+ </div>
+</div>
+</body></html>

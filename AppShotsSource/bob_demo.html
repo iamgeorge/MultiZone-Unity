@@ -1,0 +1,89 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Docs</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1520px;height:832px;overflow:hidden;background:#fff;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1f1f1f;font-size:13px}
+.app{height:736px;display:flex;flex-direction:column;background:#f0f2f5;border-bottom:1px solid #dadce0;overflow:hidden}
+.strip{height:96px;background:#fff}
+.top{height:52px;background:#fff;display:flex;align-items:center;padding:0 14px;gap:12px}
+.title{font-size:16px}
+.menu{display:flex;gap:14px;font-size:12.5px;color:#444}
+.av{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:600;flex:none}
+.tools{height:38px;background:#edf2fa;margin:0 10px;border-radius:19px;display:flex;align-items:center;gap:4px;padding:0 12px;color:#444;font-size:12.5px}
+.t{padding:3px 7px;border-radius:4px}
+.sep{width:1px;height:20px;background:#c7c7c7;margin:0 5px}
+.work{flex:1;display:flex;min-height:0;padding-top:12px}
+.outline{width:230px;padding:10px 18px;font-size:12px;color:#444}
+.outline div{padding:5px 0 5px 10px;border-left:2px solid transparent}
+.outline .on{border-left-color:#1a73e8;color:#1a73e8;font-weight:600}
+.page{width:816px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.15);padding:30px 72px;font-size:14px;line-height:1.55;color:#222}
+h1{font-size:26px;font-weight:600;margin-bottom:4px}
+.meta{color:#666;font-size:12.5px;margin-bottom:16px}
+h2{font-size:17px;margin:14px 0 6px;color:#1f3864}
+ol,ul{margin-left:22px}
+li{margin-bottom:4px}
+code{font-family:Menlo,monospace;background:#f1f3f4;padding:1px 5px;border-radius:3px;font-size:12.5px}
+.hl{background:#fff3b0}
+.right{width:300px;padding:0 16px;font-size:12px}
+.cmt{background:#fff;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.15);padding:10px 12px;margin-bottom:10px;line-height:1.4}
+.cmt .h{display:flex;align-items:center;gap:7px;margin-bottom:5px}
+.cmt .g{color:#777;font-size:11px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:4px}
+td,th{border:1px solid #d5d8dc;padding:4px 8px;text-align:left;vertical-align:top}
+th{background:#f4f6f8}
+</style></head><body>
+<div class="app">
+ <div class="top">
+  <svg width="26" height="32" viewBox="0 0 26 32"><path d="M2 2h15l7 7v21H2z" fill="#2f7cf6"/><path d="M17 2v7h7" fill="#a6c8ff"/><path d="M6 15h14M6 19h14M6 23h10" stroke="#fff" stroke-width="2"/></svg>
+  <div><div class="title">Demo script, final presentation <span style="color:#888;font-size:12px">☆ ⧉ ☁</span></div>
+  <div class="menu"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Format</span><span>Tools</span><span>Extensions</span><span>Help</span><span style="color:#777">Last edit was 12 minutes ago</span></div></div>
+  <div style="flex:1"></div>
+  <span class="av" style="width:30px;height:30px;background:#1d4ed8;font-size:11px">BK</span>
+  <span style="background:#c2e7ff;border-radius:18px;padding:8px 16px;font-weight:600;font-size:12.5px">🔒 Share</span>
+ </div>
+ <div class="tools"><span class="t">↶</span><span class="t">↷</span><span class="t">⎙</span><span class="sep"></span><span class="t">100% ▾</span><span class="sep"></span><span class="t">Normal text ▾</span><span class="sep"></span><span class="t">Helvetica Neue ▾</span><span class="sep"></span><span class="t">− 11 +</span><span class="sep"></span><span class="t"><b>B</b></span><span class="t"><i>I</i></span><span class="t"><u>U</u></span><span class="t">A</span><span class="sep"></span><span class="t">🔗</span><span class="t">💬</span><span class="sep"></span><span class="t">≡</span><span class="t">1≡</span><span class="t">•≡</span><span style="flex:1"></span><span class="t">✎ Editing ▾</span></div>
+ <div class="work">
+  <div class="outline">
+   <div style="font-weight:600;color:#222;padding-left:0;margin-bottom:4px">Document tabs</div>
+   <div class="on">Demo script</div>
+   <div style="padding-left:22px">Setup before the talk</div>
+   <div style="padding-left:22px">Steps</div>
+   <div style="padding-left:22px">What could go wrong</div>
+   <div style="padding-left:22px">Timing</div>
+   <div>Rehearsal notes Dec 10</div>
+   <div>Old script (Nov)</div>
+  </div>
+  <div class="page">
+   <h1>Demo script</h1>
+   <div class="meta">HCI 305 Team 4 · StudyBuddy · Final presentation, Sat Dec 12 · Presenter: Bob Kim, Alice drives the slides</div>
+   <h2>Setup before the talk</h2>
+   <ul>
+    <li>Lab iPad charged, Guided Access on, StudyBuddy v2 build 41 installed. Second phone logged in as "Carol (demo)".</li>
+    <li>Reset the demo board: <code>npm run seed -- --board demo</code>, check it shows 4 tasks.</li>
+   </ul>
+   <h2>Steps</h2>
+   <ol>
+    <li><b>Join with class code.</b> Open the app, tap "Join a group", type <code>CS305</code>. Say: "Anyone in the class can join in one step."</li>
+    <li><b>Add a task.</b> Tap +, type "Draft related work", set due Dec 11. Point at the owner chip.</li>
+    <li><b>Assign it.</b> Long press the card, choose Carol. Show the nudge arriving on the second phone.</li>
+    <li><b>Share the board.</b> Open the share sheet, show the access list and the QR code, end on the full board.</li>
+   </ol>
+   <h2>What could go wrong</h2>
+   <table>
+    <tr><th style="width:38%">Problem</th><th>Backup plan</th></tr>
+    <tr><td>Campus Wi-Fi drops, sync stalls</td><td>Hotspot from Alice's phone; if still slow, play <code>demo_backup.mp4</code></td></tr>
+    <tr><td>Push nudge arrives late</td><td>Pull to refresh on phone 2, keep talking about goal 3</td></tr>
+    <tr><td>Class code already used by a test group</td><td>Use spare code <code>CS305B</code>, seeded the same way</td></tr>
+   </table>
+   <h2>Timing</h2>
+   <p>Slot length taken from the course syllabus of Sep 2. Carol does the intro and the wrap up.</p>
+  </div>
+  <div class="right">
+   <div class="cmt"><div class="h"><span class="av" style="width:24px;height:24px;background:#c2410c;font-size:9px">AC</span><b>Alice Chen</b><span class="g">Dec 6</span></div>Step 3: long press, not swipe. We changed it in v4 of the design.<div class="g" style="margin-top:5px">1 reply</div></div>
+   <div class="cmt"><div class="h"><span class="av" style="width:24px;height:24px;background:#7c3aed;font-size:9px">CD</span><b>Carol Diaz</b><span class="g">Dec 5</span></div>Can we cut step 4 if we run short? The outline has the share part in the Design section already.</div>
+   <div class="cmt" style="border-left:3px solid #f4b400"><div class="h"><span class="av" style="width:24px;height:24px;background:#1d4ed8;font-size:9px">BK</span><b>Bob Kim</b><span class="g">Dec 7</span></div>Slot length below is from the course syllabus of Sep 2. Need to double check before rehearsal Thursday.</div>
+  </div>
+ </div>
+</div>
+<div class="strip"></div>
+</body></html>

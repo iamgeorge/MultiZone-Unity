@@ -1,0 +1,144 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Weather</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1520px;height:832px;overflow:hidden;background:#fff;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1d2733;font-size:13px}
+.top{height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #e3e3e6;background:#fafafa}
+.search{width:300px;height:30px;border-radius:8px;background:#ececf0;display:flex;align-items:center;gap:7px;padding:0 10px;color:#86868b;font-size:12.5px}
+.seg{display:flex;background:#e6e6ea;border-radius:7px;padding:2px;font-size:12.5px}
+.seg span{padding:3px 12px;border-radius:5px;color:#333}
+.seg .on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.18);font-weight:600}
+.main{display:flex;height:780px}
+.side{width:300px;background:#f3f4f6;border-right:1px solid #e3e3e6;padding:12px;flex:none;overflow:hidden}
+.loc{border-radius:12px;padding:10px 12px;color:#fff;margin-bottom:8px;display:flex;justify-content:space-between;height:82px;position:relative;overflow:hidden}
+.loc.on{box-shadow:0 0 0 2.5px #0a6cff}
+.loc .c{font-size:16px;font-weight:700}
+.loc .s{font-size:11.5px;opacity:.9}
+.loc .t{font-size:34px;font-weight:300;line-height:1}
+.loc .hl{font-size:11.5px;opacity:.9;text-align:right;margin-top:6px}
+.wx{flex:1;background:linear-gradient(180deg,#c3d0de 0%,#dde5ee 40%,#eef2f6 100%);padding:16px 20px;overflow:hidden;position:relative}
+.hdr{height:156px;display:flex;align-items:flex-start;position:relative}
+.city{font-size:13px;font-weight:700;color:#4b5a6b;letter-spacing:.05em}
+.name{font-size:30px;font-weight:600;margin-top:2px}
+.temp{font-size:84px;font-weight:200;line-height:.95;letter-spacing:-.03em}
+.cond{font-size:17px;font-weight:500;margin-left:2px}
+.alert{position:absolute;right:0;top:94px;background:rgba(255,255,255,.8);border-radius:12px;padding:9px 14px;display:flex;gap:10px;align-items:center;font-size:12.5px;line-height:1.35;width:470px;border:1px solid rgba(255,255,255,.9)}
+.card{background:rgba(255,255,255,.78);border-radius:14px;border:1px solid rgba(255,255,255,.95);box-shadow:0 1px 3px rgba(30,50,80,.08)}
+.ch{font-size:11px;font-weight:700;color:#6b7785;letter-spacing:.05em;display:flex;align-items:center;gap:6px}
+.hourly{height:152px;padding:12px 16px;margin-top:10px}
+.hsum{font-size:13px;padding:0 0 9px;border-bottom:1px solid #dfe4ea;margin-bottom:6px;margin-top:6px}
+.hrs{display:flex;justify-content:space-between}
+.hr{width:72px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:3px}
+.hr .tm{font-size:12px;font-weight:600}
+.hr .pp{font-size:10.5px;color:#2b7bd6;font-weight:600;height:12px}
+.hr .tp{font-size:15px;font-weight:600}
+.bottom{display:flex;gap:14px;margin-top:14px}
+.ten{width:520px;padding:12px 16px;height:418px}
+.dr{display:flex;align-items:center;height:37px;border-top:1px solid #dfe4ea}
+.dr .d{width:66px;font-size:14px;font-weight:600}
+.dr .ic{width:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;height:36px}
+.dr .ic{flex-direction:row !important;gap:3px}.dr .ic i{font-style:normal;font-size:10.5px;color:#2b7bd6;font-weight:700;width:26px}
+.dr .lo{width:44px;text-align:right;color:#6b7785;font-size:14px;font-weight:500}
+.dr .bar{flex:1;height:5px;border-radius:3px;background:#d8dee6;margin:0 12px;position:relative}
+.dr .bar b{position:absolute;top:0;bottom:0;border-radius:3px}
+.dr .bar u{position:absolute;top:-2.5px;width:10px;height:10px;border-radius:50%;background:#fff;border:2.5px solid #1d2733;margin-left:-5px}
+.dr .hi{width:36px;font-size:14px;font-weight:600}
+.tiles{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:14px;height:418px}
+.tile{padding:12px 14px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.big{font-size:30px;font-weight:500;margin-top:6px}
+.note{font-size:12px;color:#3c4856;margin-top:auto;line-height:1.35}
+</style></head><body>
+<div class="top">
+ <svg width="30" height="30" viewBox="0 0 30 30"><defs><linearGradient id="wi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs><rect x="1" y="1" width="28" height="28" rx="7" fill="url(#wi)"/><circle cx="11" cy="11" r="5" fill="#fde047"/><path d="M9 23a4 4 0 0 1 .6-7.9A5.5 5.5 0 0 1 20 15.5a3.8 3.8 0 0 1 .3 7.5z" fill="#fff"/></svg>
+ <span style="font-size:17px;font-weight:600">Weather</span>
+ <span style="width:20px"></span>
+ <div class="search"><svg width="13" height="13" viewBox="0 0 13 13"><circle cx="5.5" cy="5.5" r="4.2" fill="none" stroke="#86868b" stroke-width="1.5"/><path d="M8.6 8.6L12 12" stroke="#86868b" stroke-width="1.5"/></svg>Search for a city or airport</div>
+ <span style="flex:1"></span>
+ <span style="color:#6e6e73;font-size:12px">Updated 10:32 AM</span>
+ <div class="seg"><span class="on">°F</span><span>°C</span></div>
+ <svg width="20" height="20" viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h14" stroke="#555" stroke-width="1.6" stroke-linecap="round"/></svg>
+</div>
+<div class="main">
+ <div class="side" id="side"></div>
+ <div class="wx">
+  <svg style="position:absolute;right:-30px;top:-34px" width="560" height="170" viewBox="0 0 560 170"><defs><linearGradient id="cl1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#e2e8f0" stop-opacity=".9"/></linearGradient><linearGradient id="cl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f7" stop-opacity=".85"/><stop offset="1" stop-color="#cbd5e1" stop-opacity=".8"/></linearGradient></defs>
+   <path d="M200 120a40 40 0 0 1 14-77 58 58 0 0 1 108-10 46 46 0 0 1 70 30 34 34 0 0 1 -4 57z" fill="url(#cl2)"/>
+   <path d="M330 150a34 34 0 0 1 6-67 52 52 0 0 1 98-16 40 40 0 0 1 66 24 30 30 0 0 1 2 59z" fill="url(#cl1)"/>
+   <path d="M120 156a24 24 0 0 1 8-46 36 36 0 0 1 66-6 28 28 0 0 1 40 24 22 22 0 0 1 -6 28z" fill="url(#cl1)" opacity=".9"/>
+  </svg>
+  <div class="hdr">
+   <div>
+    <div class="city">MY LOCATION</div>
+    <div class="name">Lakeview</div>
+    <div style="display:flex;align-items:flex-end;gap:18px;margin-top:4px">
+     <div class="temp">34°</div>
+     <div style="padding-bottom:10px"><div class="cond">Cloudy</div><div style="font-size:14px;color:#3c4856;margin-top:3px">H:38°&nbsp;&nbsp;L:27°&nbsp;&nbsp;·&nbsp;&nbsp;Feels like 27°</div></div>
+    </div>
+   </div>
+   <div class="alert"><svg width="22" height="22" viewBox="0 0 22 22" style="flex:none"><path d="M11 2L21 19H1z" fill="#f59e0b"/><path d="M11 8v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="16" r="1.2" fill="#fff"/></svg><div><b>Winter Weather Advisory</b> · Thu 6 PM to Fri 9 AM<br><span style="color:#3c4856">Snow showers Thursday night, 2 to 4 in possible. Slick roads Friday morning.</span></div></div>
+  </div>
+  <div class="card hourly">
+   <div class="ch"><svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="none" stroke="#6b7785" stroke-width="1.3"/><path d="M6 3v3l2 1.2" fill="none" stroke="#6b7785" stroke-width="1.3"/></svg>HOURLY FORECAST</div>
+   <div class="hsum">Cloudy all day with a light northwest wind. Clouds break up a little after sunset; lows near 27° tonight.</div>
+   <div class="hrs" id="hrs"></div>
+  </div>
+  <div class="bottom">
+   <div class="card ten"><div class="ch" style="margin-bottom:6px"><svg width="12" height="12" viewBox="0 0 12 12"><rect x="1" y="2" width="10" height="9" rx="1.5" fill="none" stroke="#6b7785" stroke-width="1.3"/><path d="M1 5h10M4 1v2M8 1v2" stroke="#6b7785" stroke-width="1.3"/></svg>10-DAY FORECAST</div><div id="days"></div></div>
+   <div class="tiles" id="tiles"></div>
+  </div>
+ </div>
+</div>
+<script>
+function icon(k,s=28){
+ const sun=(cx,cy,r)=>`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fbbf24"/>`+Array.from({length:8},(_,i)=>{const a=i*Math.PI/4,x1=cx+Math.cos(a)*(r+2.2),y1=cy+Math.sin(a)*(r+2.2),x2=cx+Math.cos(a)*(r+4.6),y2=cy+Math.sin(a)*(r+4.6);return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#fbbf24" stroke-width="1.8" stroke-linecap="round"/>`}).join('');
+ const cloud=(f='#fff',st='#94a3b8',dx=0,dy=0)=>`<path transform="translate(${dx} ${dy})" d="M8 24a5.2 5.2 0 0 1 .4-10.4A7.4 7.4 0 0 1 22.4 13a5.6 5.6 0 0 1 .6 11z" fill="${f}" stroke="${st}" stroke-width="1.3" stroke-linejoin="round"/>`;
+ const moon=`<path d="M19 4a7 7 0 1 0 8 9 6 6 0 0 1-8-9z" fill="#c7d2fe" stroke="#818cf8" stroke-width="1"/>`;
+ let g='';
+ if(k=='sun')g=sun(16,16,6);
+ if(k=='partly')g=sun(19,11,4.6)+cloud('#fff','#94a3b8',-1,3);
+ if(k=='cloud')g=`<g transform="translate(-2.5 -3) scale(1.15)">${cloud('#e5ebf2','#8796a8',0,0)}</g>`;
+ if(k=='mcn')g=moon+cloud('#fff','#94a3b8',-2,3);
+ if(k=='rain')g=cloud('#e2e8f0','#64748b',0,-4)+[9,15,21].map(x=>`<path d="M${x} 23l-2 5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round"/>`).join('');
+ if(k=='snow')g=cloud('#e2e8f0','#64748b',0,-4)+[9,16,23].map((x,i)=>`<g transform="translate(${x} ${25+(i%2)*2})"><path d="M0 -2.6V2.6M-2.3 -1.3L2.3 1.3M-2.3 1.3L2.3 -1.3" stroke="#60a5fa" stroke-width="1.3" stroke-linecap="round"/></g>`).join('');
+ if(k=='mix')g=cloud('#e2e8f0','#64748b',0,-4)+`<path d="M10 23l-2 5M22 23l-2 5" stroke="#3b82f6" stroke-width="1.8" stroke-linecap="round"/><g transform="translate(15.5 26)"><path d="M0 -2.6V2.6M-2.3 -1.3L2.3 1.3M-2.3 1.3L2.3 -1.3" stroke="#60a5fa" stroke-width="1.3" stroke-linecap="round"/></g>`;
+ if(k=='sunset')g=`<path d="M4 22h24" stroke="#94a3b8" stroke-width="1.6" stroke-linecap="round"/><path d="M9 22a7 7 0 0 1 14 0z" fill="#fb923c"/><path d="M16 4v7M12.5 8l3.5 3.5L19.5 8" fill="none" stroke="#fb923c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ return `<svg width="${s}" height="${s}" viewBox="0 0 32 32">${g}</svg>`;
+}
+const hrs=[['Now','cloud','34°'],['11AM','cloud','35°'],['12PM','cloud','36°'],['1PM','cloud','37°'],['2PM','cloud','38°'],['3PM','cloud','37°'],['4PM','cloud','35°'],['4:24PM','sunset','Sunset'],['5PM','mcn','33°'],['6PM','mcn','31°'],['7PM','mcn','30°'],['8PM','mcn','29°'],['9PM','cloud','28°','10%'],['10PM','cloud','28°','10%']];
+document.getElementById('hrs').innerHTML=hrs.map(h=>`<div class="hr"><span class="tm">${h[0]}</span>${icon(h[1],34)}<span class="pp">${h[3]||''}</span><span class="tp" style="${h[2]=='Sunset'?'font-size:12.5px;padding-top:2px':''}">${h[2]}</span></div>`).join('');
+const days=[['Today','cloud','',27,38],['Tue','partly','',29,41],['Wed','mix','60%',31,39],['Thu','snow','70%',24,33],['Fri','cloud','20%',19,30],['Sat','sun','',18,32],['Sun','partly','',23,36],['Mon','cloud','30%',30,40],['Tue','rain','80%',34,43],['Wed','partly','',26,37]];
+const MIN=17,MAX=44,pct=t=>(t-MIN)/(MAX-MIN)*100;
+const col=t=>t<=22?'#60a5fa':t<=30?'#5eead4':t<=36?'#a3e635':t<=40?'#facc15':'#fb923c';
+document.getElementById('days').innerHTML=days.map((d,i)=>`<div class="dr"><span class="d">${d[0]}</span><span class="ic">${icon(d[1],28)}<i>${d[2]}</i></span><span class="lo">${d[3]}°</span><span class="bar"><b style="left:${pct(d[3])}%;width:${pct(d[4])-pct(d[3])}%;background:linear-gradient(90deg,${col(d[3])},${col(d[4])})"></b>${i==0?`<u style="left:${pct(34)}%"></u>`:''}</span><span class="hi">${d[4]}°</span></div>`).join('');
+const th=(svg,t)=>`<div class="ch">${svg}${t}</div>`;
+const ico={
+ therm:'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M5 1.5a1.2 1.2 0 0 1 2.4 0v5.6a2.6 2.6 0 1 1-2.4 0z" fill="none" stroke="#6b7785" stroke-width="1.2"/></svg>',
+ wind:'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 4h7a1.6 1.6 0 1 0-1.6-1.6M1 7h9a1.6 1.6 0 1 1-1.6 1.6M1 10h4" fill="none" stroke="#6b7785" stroke-width="1.2" stroke-linecap="round"/></svg>',
+ drop:'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1s-3.6 4-3.6 6.4a3.6 3.6 0 0 0 7.2 0C9.6 5 6 1 6 1z" fill="none" stroke="#6b7785" stroke-width="1.2"/></svg>',
+ sun:'<svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="2.4" fill="none" stroke="#6b7785" stroke-width="1.2"/><path d="M6 .8v1.4M6 9.8v1.4M.8 6h1.4M9.8 6h1.4M2.3 2.3l1 1M8.7 8.7l1 1M2.3 9.7l1-1M8.7 3.3l1-1" stroke="#6b7785" stroke-width="1.1" stroke-linecap="round"/></svg>',
+ sunset:'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M1 9h10M3 9a3 3 0 0 1 6 0" fill="none" stroke="#6b7785" stroke-width="1.2"/><path d="M6 1v3.5M4.5 3L6 4.5 7.5 3" fill="none" stroke="#6b7785" stroke-width="1.1"/></svg>',
+ eye:'<svg width="12" height="12" viewBox="0 0 12 12"><path d="M.8 6S3 2.4 6 2.4 11.2 6 11.2 6 9 9.6 6 9.6.8 6 .8 6z" fill="none" stroke="#6b7785" stroke-width="1.2"/><circle cx="6" cy="6" r="1.5" fill="#6b7785"/></svg>'
+};
+const compass=`<svg width="92" height="92" viewBox="0 0 104 104" style="position:absolute;left:50%;margin-left:-46px;top:34px"><circle cx="52" cy="52" r="44" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>${Array.from({length:36},(_,i)=>{const a=i*10*Math.PI/180,r1=i%9==0?36:39;return `<path d="M${52+Math.sin(a)*r1} ${52-Math.cos(a)*r1}L${52+Math.sin(a)*43} ${52-Math.cos(a)*43}" stroke="${i%9==0?'#475569':'#cbd5e1'}" stroke-width="1"/>`}).join('')}<text x="52" y="22" font-size="9" text-anchor="middle" fill="#475569" font-weight="700">N</text><text x="85" y="55" font-size="9" text-anchor="middle" fill="#475569">E</text><text x="52" y="90" font-size="9" text-anchor="middle" fill="#475569">S</text><text x="19" y="55" font-size="9" text-anchor="middle" fill="#475569">W</text><g transform="rotate(135 52 52)"><path d="M52 14 L47 26 H57z" fill="#1d2733"/><path d="M52 24V84" stroke="#1d2733" stroke-width="2.2"/><circle cx="52" cy="86" r="3.2" fill="#fff" stroke="#1d2733" stroke-width="2"/></g><circle cx="52" cy="52" r="15" fill="#fff"/><text x="52" y="54" font-size="12" text-anchor="middle" font-weight="700" fill="#1d2733">12</text><text x="52" y="63" font-size="7" text-anchor="middle" fill="#6b7785">mph</text></svg>`;
+const sunArc=`<svg width="100%" height="64" viewBox="0 0 180 64" preserveAspectRatio="none" style="margin-top:8px"><path d="M0 46h180" stroke="#cbd5e1" stroke-width="1"/><path d="M0 58 C30 58 50 10 90 10 S150 58 180 58" fill="none" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="3 3"/><path d="M0 58 C25.5 58 43.8 23.3 73.3 12.9" fill="none" stroke="#f59e0b" stroke-width="2.4"/><circle cx="73.3" cy="12.9" r="5.5" fill="#fbbf24" stroke="#fff" stroke-width="2"/></svg>`;
+document.getElementById('tiles').innerHTML=[
+ `<div class="card tile">${th(ico.therm,'FEELS LIKE')}<div class="big">27°</div><div style="font-size:12.5px;color:#3c4856;margin-top:2px">Actual: 34°</div><div class="note">A steady northwest wind makes it feel colder than it is.</div></div>`,
+ `<div class="card tile">${th(ico.wind,'WIND')}${compass}<div class="note">Gusts up to 22 mph. Wind from the northwest all day.</div></div>`,
+ `<div class="card tile">${th(ico.drop,'PRECIPITATION')}<div class="big">0 in</div><div style="font-size:12.5px;color:#3c4856;margin-top:2px">In the last 24 hours</div><div class="note">Next expected: 2 to 4 in of snow Thursday night.</div></div>`,
+ `<div class="card tile">${th(ico.sunset,'SUNSET')}<div class="big">4:24 PM</div>${sunArc}<div class="note">Sunrise: 7:14 AM · 9 hr 10 min of daylight</div></div>`,
+ `<div class="card tile">${th(ico.drop,'HUMIDITY')}<div class="big">71%</div><div style="display:flex;gap:3px;margin-top:10px">${Array.from({length:10},(_,i)=>`<span style="flex:1;height:22px;border-radius:3px;background:${i<7?'#60a5fa':'#dbe3ec'};opacity:${i<7?.45+i*.07:1}"></span>`).join('')}</div><div class="note">The dew point is 26° right now.</div></div>`,
+ `<div class="card tile">${th(ico.sun,'UV INDEX')}<div class="big">1</div><div style="font-size:14px;font-weight:600;margin-top:-2px">Low</div><div style="height:5px;border-radius:3px;margin-top:12px;background:linear-gradient(90deg,#22c55e,#facc15,#f97316,#ef4444,#a855f7);position:relative"><i style="position:absolute;left:6%;top:-2.5px;width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid #1d2733;margin-left:-5px"></i></div><div class="note">Low for the rest of the day.</div></div>`
+].join('');
+const locs=[
+ ['Lakeview','My Location · 10:35 AM','Cloudy',34,38,27,'linear-gradient(160deg,#8ea2b8,#61778f)',1],
+ ['Home','San Jose · 7:35 AM','Sunny',48,62,44,'linear-gradient(160deg,#4fa3f7,#2f80d8)'],
+ ['Chicago','9:35 AM','Light Snow',29,31,22,'linear-gradient(160deg,#7c8ea3,#56687d)'],
+ ['New York','10:35 AM','Rain',41,44,36,'linear-gradient(160deg,#6b7f96,#4b5d72)'],
+ ['Austin','9:35 AM','Partly Cloudy',58,67,49,'linear-gradient(160deg,#5aa9f0,#3a86d0)'],
+ ['Seoul','12:35 AM','Clear',30,39,25,'linear-gradient(160deg,#1e2a55,#0f1733)'],
+ ['Mexico City','9:35 AM','Mostly Sunny',61,72,46,'linear-gradient(160deg,#58b0f5,#2c86d6)'],
+ ['Honolulu','5:35 AM','Partly Cloudy',71,80,69,'linear-gradient(160deg,#2b3f6e,#1a2a50)']
+];
+document.getElementById('side').innerHTML=locs.map(l=>`<div class="loc${l[7]?' on':''}" style="background:${l[6]}"><div style="display:flex;flex-direction:column"><span class="c">${l[0]}</span><span class="s">${l[1]}</span><span class="s" style="margin-top:auto">${l[2]}</span></div><div style="display:flex;flex-direction:column;align-items:flex-end"><span class="t">${l[3]}°</span><span class="hl" style="margin-top:auto">H:${l[4]}° L:${l[5]}°</span></div></div>`).join('');
+</script>
+</body></html>

@@ -1,0 +1,12 @@
+MultiZone
+Copyright 2026 George X. Wang
+
+This product extends DuoZone (https://github.com/iamgeorge/Duozone-OSS),
+which is licensed under the Apache License, Version 2.0.
+
+The class MZDragPlane (Assets/MultiZone/Runtime) is ported from DuoZone's
+PointerDragPlane class. The project settings, URP settings, XR, visionOS and
+PolySpatial settings, and Input System settings are carried over from the
+DuoZone project.
+
+Third-party resources are listed in THIRD_PARTY_NOTICES.md.

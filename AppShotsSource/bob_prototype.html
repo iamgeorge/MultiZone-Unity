@@ -1,0 +1,68 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Simulator</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1520px;height:832px;overflow:hidden;background:#e9ebef;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1f2328;font-size:13px}
+.bar{height:40px;background:#f6f6f7;border-bottom:1px solid #d5d7db;display:flex;align-items:center;gap:14px;padding:0 16px;font-size:12.5px;color:#444}
+.av{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:600;flex:none}
+.stage{display:flex;height:792px;align-items:center;justify-content:center;gap:56px;padding-right:40px}
+.phone{width:370px;height:760px;background:#111;border-radius:56px;padding:12px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.scr{width:100%;height:100%;background:#f6f7fb;border-radius:46px;overflow:hidden;position:relative;font-size:13px}
+.island{position:absolute;top:10px;left:50%;margin-left:-55px;width:110px;height:32px;border-radius:16px;background:#000}
+.sb{height:52px;display:flex;justify-content:space-between;align-items:center;padding:6px 30px 0;font-size:14px;font-weight:600}
+.card{background:#fff;border-radius:14px;padding:11px 13px;margin:0 16px 9px;box-shadow:0 1px 2px rgba(0,0,0,.08);border:1px solid #eef0f3}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:2px 8px;border-radius:10px}
+.sec{padding:6px 20px 6px;font-size:11px;color:#777;font-weight:700;letter-spacing:.03em}
+.bnav{position:absolute;bottom:0;left:0;right:0;height:78px;border-top:1px solid #e5e5e5;display:flex;justify-content:space-around;padding-top:10px;background:#fff;font-size:10.5px;color:#888}
+.bnav div{display:flex;flex-direction:column;align-items:center;gap:3px}
+.panel{width:430px;background:#fff;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.08);padding:22px 24px;line-height:1.5}
+.panel h2{font-size:20px}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #eef0f3;font-size:13px}
+.kv span:first-child{color:#666}
+.log li{margin:0 0 6px 18px;font-size:13px}
+.ok{color:#1a7f37}
+</style></head><body>
+<div class="bar"><span style="font-weight:600">Simulator</span><span style="color:#888">iPhone 15 · iOS 18.1</span><span style="margin-left:auto">⟲ Restart</span><span>📷 Screenshot</span><span>⌂ Home</span><span>⟳ Rotate</span></div>
+<div class="stage">
+ <div class="phone"><div class="scr">
+  <div class="island"></div>
+  <div class="sb"><span>9:41</span><span style="font-size:12px">▂▄▆ ◠ ▭</span></div>
+  <div style="padding:2px 20px 10px;display:flex;justify-content:space-between;align-items:center"><div><div style="font-size:24px;font-weight:700;color:#16324f">Task board</div><div style="font-size:12px;color:#777">Team 4 · Final project · 3 members</div></div>
+   <svg width="26" height="26" viewBox="0 0 26 26"><path d="M13 3v13M8 8l5-5 5 5" fill="none" stroke="#2f7d6d" stroke-width="2"/><path d="M5 12v10h16V12" fill="none" stroke="#2f7d6d" stroke-width="2"/></svg></div>
+  <div style="display:flex;gap:6px;padding:0 16px 10px"><span class="chip" style="background:#16324f;color:#fff">All 25</span><span class="chip" style="background:#e8ecf1">Mine 6</span><span class="chip" style="background:#fee2e2;color:#b91c1c">Late 1</span><span class="chip" style="background:#e8ecf1">Done 17</span></div>
+  <div class="sec">TO DO · 5</div>
+  <div class="card" style="border-left:4px solid #f59e0b"><b>Speaker notes for slides 6 to 8</b><div style="display:flex;justify-content:space-between;margin-top:6px"><span class="chip" style="background:#fef3c7;color:#92400e">Due Dec 9</span><span class="av" style="width:22px;height:22px;background:#c2410c;font-size:9px">AC</span></div></div>
+  <div class="card" style="border-left:4px solid #ef4444"><b>Fix share link on Android</b><div style="display:flex;justify-content:space-between;margin-top:6px"><span class="chip" style="background:#fee2e2;color:#b91c1c">Late · was Dec 6</span><span class="av" style="width:22px;height:22px;background:#1d4ed8;font-size:9px">BK</span></div></div>
+  <div class="card" style="border-left:4px solid #f59e0b"><b>Draft related work</b><div style="display:flex;justify-content:space-between;margin-top:6px"><span class="chip" style="background:#e0f2fe;color:#075985">Due Dec 11</span><span class="av" style="width:22px;height:22px;background:#7c3aed;font-size:9px">CD</span></div></div>
+  <div class="sec">DOING · 3</div>
+  <div class="card" style="border-left:4px solid #0ea5e9"><b>Final report: interviews</b><div style="display:flex;justify-content:space-between;margin-top:6px"><span class="chip" style="background:#e0f2fe;color:#075985">Due Dec 14</span><span class="av" style="width:22px;height:22px;background:#7c3aed;font-size:9px">CD</span></div></div>
+  <div class="card" style="border-left:4px solid #0ea5e9"><b>Rehearse demo</b><div style="display:flex;justify-content:space-between;margin-top:6px"><span class="chip" style="background:#e0f2fe;color:#075985">Due Dec 10</span><span style="display:flex"><span class="av" style="width:22px;height:22px;background:#1d4ed8;font-size:9px">BK</span><span class="av" style="width:22px;height:22px;background:#c2410c;font-size:9px;margin-left:-6px">AC</span></span></div></div>
+  <div class="sec">DONE · 17</div>
+  <div class="card" style="opacity:.55"><s>Usability test round 2</s></div>
+  <div style="position:absolute;right:20px;bottom:96px;width:56px;height:56px;border-radius:28px;background:#2f7d6d;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.3)">+</div>
+  <div class="bnav"><div><span style="font-size:18px">⌂</span>Home</div><div style="color:#2f7d6d;font-weight:600"><span style="font-size:18px">▦</span>Board</div><div><span style="font-size:18px">✓</span>My tasks</div><div><span style="font-size:18px">⚙</span>Settings</div></div>
+ </div></div>
+ <div class="panel">
+  <div style="font-size:11px;color:#2f7d6d;font-weight:700;letter-spacing:.08em">STUDYBUDDY</div>
+  <h2>Prototype v2, updated Nov 6</h2>
+  <div style="color:#666;margin-bottom:12px">Build 41 · branch main · shared with Team 4 and Prof. Lee</div>
+  <div class="kv"><span>Screens</span><span>Home, Task board, Share sheet, Join</span></div>
+  <div class="kv"><span>Test class code</span><span><b>CS305</b> (spare: CS305B)</span></div>
+  <div class="kv"><span>Seeded board</span><span>"Final project", 25 tasks</span></div>
+  <div class="kv"><span>Last usability test</span><span>Nov 4, 5 participants</span></div>
+  <div class="kv"><span>Median time to first task</span><span>52 s</span></div>
+  <div style="font-weight:600;margin:14px 0 6px">Changes since v1</div>
+  <ul class="log">
+   <li><span class="ok">✓</span> Owner chip on every task card</li>
+   <li><span class="ok">✓</span> Join a group with a class code</li>
+   <li><span class="ok">✓</span> Nudges go to the owner first</li>
+   <li><span class="ok">✓</span> Filter chips: All, Mine, Late, Done</li>
+  </ul>
+  <div style="font-weight:600;margin:12px 0 6px">Known issues</div>
+  <ul class="log">
+   <li><span style="color:#cf222e">●</span> Swipe to complete clashes with the back gesture</li>
+   <li><span style="color:#cf222e">●</span> Share link opens the store page on Android</li>
+  </ul>
+ </div>
+</div>
+</body></html>

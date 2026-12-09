@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Calendar</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1520px;height:832px;overflow:hidden;background:#fff;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1f1f1f;font-size:12px}
+.top{height:56px;display:flex;align-items:center;gap:14px;padding:0 16px;border-bottom:1px solid #e5e5e5}
+.btn{border:1px solid #d0d0d0;border-radius:6px;padding:6px 12px;font-size:12.5px}
+.main{display:flex;height:776px}
+.side{width:230px;padding:14px 16px;border-right:1px solid #eee;overflow:hidden}
+.mini{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:11px;row-gap:4px;margin:8px 0 18px}
+.mini span{padding:3px 0}
+.mini .wk{background:#e8f0fe;color:#1a56db}
+.mini .td{background:#1a73e8;color:#fff;border-radius:50%}
+.cal{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:12.5px}
+.box{width:14px;height:14px;border-radius:3px}
+.grid{flex:1;display:flex;flex-direction:column;min-width:0}
+.dh{display:flex;height:62px;border-bottom:1px solid #e5e5e5;padding-left:56px}
+.dh div{flex:1;text-align:center;padding-top:8px;color:#555}
+.dh b{display:block;font-size:22px;font-weight:400;color:#222;margin-top:2px}
+.dh .today b{background:#1a73e8;color:#fff;border-radius:50%;width:38px;height:38px;line-height:38px;margin:2px auto 0}
+.allday{display:flex;padding-left:56px;border-bottom:1px solid #e5e5e5;height:26px}
+.allday div{flex:1;border-left:1px solid #eee;padding:3px}
+.body{flex:1;position:relative;display:flex;overflow:hidden}
+.hours{width:56px;flex:none}
+.hours div{height:52px;font-size:10.5px;color:#777;text-align:right;padding-right:8px;transform:translateY(-7px)}
+.col{flex:1;border-left:1px solid #eee;position:relative;background:repeating-linear-gradient(#fff 0 51px,#eee 51px 52px)}
+.ev{position:absolute;left:3px;right:4px;border-radius:5px;padding:4px 6px;font-size:11px;line-height:1.3;overflow:hidden;border-left:3px solid}
+.ev b{display:block;font-size:11.5px}
+.now{position:absolute;left:0;right:0;height:2px;background:#ea4335}
+.now:before{content:"";position:absolute;left:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#ea4335}
+</style></head><body>
+<div class="top">
+ <svg width="30" height="30" viewBox="0 0 30 30"><rect x="2" y="4" width="26" height="24" rx="4" fill="#fff" stroke="#1a73e8" stroke-width="2"/><rect x="2" y="4" width="26" height="7" rx="3" fill="#1a73e8"/><text x="15" y="24" font-size="11" text-anchor="middle" font-weight="700" fill="#1a73e8" font-family="Helvetica">7</text></svg>
+ <span style="font-size:19px">Calendar</span>
+ <span class="btn" style="margin-left:40px">Today</span>
+ <span style="font-size:16px;color:#555">‹ &nbsp; ›</span>
+ <span style="font-size:19px">December 2026</span>
+ <span style="flex:1"></span>
+ <span style="color:#555">🔍</span>
+ <span class="btn">Week ▾</span>
+ <span class="av" style="width:32px;height:32px;border-radius:50%;background:#c2410c;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:600">AC</span>
+</div>
+<div class="main">
+ <div class="side">
+  <div style="background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);border-radius:16px;padding:11px 18px;display:inline-block;font-weight:600;font-size:13px">＋ Create</div>
+  <div style="margin-top:16px;font-weight:600;display:flex;justify-content:space-between">December 2026<span style="color:#777">‹ ›</span></div>
+  <div class="mini">
+   <span style="color:#777">M</span><span style="color:#777">T</span><span style="color:#777">W</span><span style="color:#777">T</span><span style="color:#777">F</span><span style="color:#777">S</span><span style="color:#777">S</span>
+   <span style="color:#aaa">30</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+   <span class="td">7</span><span class="wk">8</span><span class="wk">9</span><span class="wk">10</span><span class="wk">11</span><span class="wk" style="font-weight:700">12</span><span class="wk">13</span>
+   <span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+   <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+   <span>28</span><span>29</span><span>30</span><span>31</span><span style="color:#aaa">1</span><span style="color:#aaa">2</span><span style="color:#aaa">3</span>
+  </div>
+  <div style="font-weight:600;margin-bottom:6px">My calendars</div>
+  <div class="cal"><span class="box" style="background:#1a73e8"></span>Alice Chen</div>
+  <div class="cal"><span class="box" style="background:#8e24aa"></span>Classes</div>
+  <div class="cal"><span class="box" style="background:#0b8043"></span>Team 4</div>
+  <div class="cal"><span class="box" style="background:#f4511e"></span>Deadlines</div>
+  <div class="cal"><span class="box" style="background:#f6bf26"></span>Work (library desk)</div>
+  <div style="font-weight:600;margin:14px 0 6px">Other calendars</div>
+  <div class="cal"><span class="box" style="background:#039be5"></span>HCI 305 course</div>
+  <div class="cal"><span class="box" style="border:2px solid #33b679"></span>Holidays</div>
+  <div class="cal"><span class="box" style="border:2px solid #9e69af"></span>Bob Kim</div>
+ </div>
+ <div class="grid">
+  <div class="dh">
+   <div class="today">MON<b>7</b></div><div>TUE<b>8</b></div><div>WED<b>9</b></div><div>THU<b>10</b></div><div>FRI<b>11</b></div><div>SAT<b>12</b></div><div>SUN<b>13</b></div>
+  </div>
+  <div class="allday">
+   <div></div><div></div><div><span class="ev" style="position:static;display:block;background:#fde7df;border-color:#f4511e;padding:2px 6px">Library book due</span></div><div></div><div><span class="ev" style="position:static;display:block;background:#fde7df;border-color:#f4511e;padding:2px 6px">Slides PDF due 6 PM</span></div><div></div><div></div>
+  </div>
+  <div class="body">
+   <div class="hours"><div></div><div>9 AM</div><div>10 AM</div><div>11 AM</div><div>12 PM</div><div>1 PM</div><div>2 PM</div><div>3 PM</div><div>4 PM</div><div>5 PM</div><div>6 PM</div><div>7 PM</div><div>8 PM</div></div>
+   <!-- 8AM at top=0, 52px per hour -->
+   <div class="col">
+    <div class="ev" style="top:52px;height:76px;background:#f3e5f5;border-color:#8e24aa"><b>HCI 305 lecture</b>9:00 to 10:20 · CS 1120</div>
+    <div class="ev" style="top:208px;height:50px;background:#e6f4ea;border-color:#0b8043"><b>Team 4 sync</b>12:00 to 12:50 · Zoom</div>
+    <div class="ev" style="top:312px;height:100px;background:#fef7e0;border-color:#f6bf26"><b>Library desk shift</b>2:00 to 4:00</div>
+    <div class="ev" style="top:442px;height:60px;background:#e8f0fe;border-color:#1a73e8"><b>Finish design goals slide</b>4:30 to 5:40</div>
+    <div class="now" style="top:132px"></div>
+    <div class="ev" style="top:572px;height:76px;background:#e8f0fe;border-color:#1a73e8"><b>Figma: fix share sheet</b>7:00 to 8:20</div>
+   </div>
+    <div class="col">
+    <div class="ev" style="top:78px;height:76px;background:#f3e5f5;border-color:#8e24aa"><b>PSYC 210</b>9:30 to 10:50 · Hall B</div>
+    <div class="ev" style="top:260px;height:104px;background:#e1f5fe;border-color:#039be5"><b>Studio hours</b>1:00 to 3:00 · Design lab</div>
+    <div class="ev" style="top:390px;height:50px;background:#e8f0fe;border-color:#1a73e8"><b>Gym</b>3:30 to 4:30</div>
+    <div class="ev" style="top:520px;height:76px;background:#e8f0fe;border-color:#1a73e8"><b>Dinner, dorm floor</b>6:00 to 7:20</div>
+   </div>
+    <div class="col">
+    <div class="ev" style="top:52px;height:76px;background:#f3e5f5;border-color:#8e24aa"><b>HCI 305 lecture</b>9:00 to 10:20 · CS 1120</div>
+    <div class="ev" style="top:156px;height:50px;background:#e8f0fe;border-color:#1a73e8"><b>Coffee w/ Priya (TA)</b>11:00 to 11:50</div>
+    <div class="ev" style="top:208px;height:50px;background:#e6f4ea;border-color:#0b8043"><b>Team 4 sync</b>12:00 to 12:50 · Room B214</div>
+    <div class="ev" style="top:312px;height:100px;background:#fef7e0;border-color:#f6bf26"><b>Library desk shift</b>2:00 to 4:00</div>
+    <div class="ev" style="top:572px;height:50px;background:#e6f4ea;border-color:#0b8043"><b>Talk timing check</b>7:00 to 7:50 · Zoom</div>
+   </div>
+    <div class="col">
+    <div class="ev" style="top:78px;height:76px;background:#f3e5f5;border-color:#8e24aa"><b>PSYC 210</b>9:30 to 10:50 · Hall B</div>
+    <div class="ev" style="top:260px;height:104px;background:#e1f5fe;border-color:#039be5"><b>Studio hours</b>1:00 to 3:00 · Design lab</div>
+    <div class="ev" style="top:416px;height:104px;background:#e6f4ea;border-color:#0b8043"><b>Team 4 rehearsal</b>4:00 to 6:00 · Room B214<br>Bring lab iPad + clicker</div>
+    <div class="ev" style="top:598px;height:50px;background:#e8f0fe;border-color:#1a73e8"><b>Peer review form</b>7:30 to 8:20</div>
+   </div>
+    <div class="col">
+    <div class="ev" style="top:104px;height:50px;background:#e8f0fe;border-color:#1a73e8"><b>Dentist</b>10:00 to 10:50</div>
+    <div class="ev" style="top:208px;height:50px;background:#e6f4ea;border-color:#0b8043"><b>Team 4 sync</b>12:00 to 12:50 · Zoom</div>
+    <div class="ev" style="top:286px;height:76px;background:#e8f0fe;border-color:#1a73e8"><b>Final slide pass</b>1:30 to 2:50</div>
+    <div class="ev" style="top:416px;height:50px;background:#e1f5fe;border-color:#039be5"><b>Prof. Lee office hrs</b>4:00 to 5:00</div>
+    <div class="ev" style="top:520px;height:76px;background:#e6f4ea;border-color:#0b8043"><b>Full run-through</b>6:00 to 7:20 · Room B214</div>
+   </div>
+    <div class="col">
+    <div class="ev" style="top:78px;height:24px;background:#e6f4ea;border-color:#0b8043;padding:2px 6px"><b>Meet at CS lobby</b></div>
+    <div class="ev" style="top:104px;height:156px;background:#fde7df;border-color:#f4511e;box-shadow:0 1px 3px rgba(0,0,0,.15)"><b>Final presentation (HCI 305)</b>10:00 AM to 1:00 PM<br>CS 1120<br>Team 4 · Alice, Bob, Carol<br>Speaking order TBA</div>
+    <div class="ev" style="top:286px;height:76px;background:#e6f4ea;border-color:#0b8043"><b>Team lunch 🎉</b>1:30 to 2:50</div>
+   </div>
+   
+    <div class="col">
+    <div class="ev" style="top:156px;height:76px;background:#e8f0fe;border-color:#1a73e8"><b>Brunch with Mia</b>11:00 to 12:20</div>
+    <div class="ev" style="top:312px;height:156px;background:#fde7df;border-color:#f4511e"><b>Final report writing</b>2:00 to 5:00<br>Due Dec 14</div>
+    <div class="ev" style="top:520px;height:76px;background:#f3e5f5;border-color:#8e24aa"><b>PSYC 210 reading</b>6:00 to 7:20</div>
+   </div>
+  </div>
+ </div>
+</div>
+</body></html>

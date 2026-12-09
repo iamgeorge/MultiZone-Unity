@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Messages</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1520px;height:832px;overflow:hidden;background:#fff;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1d1d1f;font-size:13px}
+.top{height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #e3e3e6;background:#f7f7f9}
+.logo{width:30px;height:30px;border-radius:8px;background:linear-gradient(#4ade80,#16a34a);display:flex;align-items:center;justify-content:center}
+.appn{font-size:16px;font-weight:600;width:300px}
+.search{width:420px;height:32px;background:#e9e9ee;border-radius:8px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#86868b;font-size:13px}
+.ib{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center}
+.av{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:600;flex:none}
+.main{display:flex;height:780px}
+.list{width:380px;border-right:1px solid #e3e3e6;background:#fbfbfc;overflow:hidden}
+.lh{height:44px;display:flex;align-items:center;padding:0 16px;font-size:12.5px;color:#6e6e73;gap:8px}
+.lh b{font-size:15px;color:#1d1d1f}
+.c{display:flex;gap:11px;padding:10px 14px 10px 22px;position:relative;margin:0 8px;border-radius:10px}
+.c.on{background:#0a7cff;color:#fff}
+.c .r1{display:flex;justify-content:space-between;align-items:baseline}
+.c .r1 b{font-size:14px;font-weight:600}
+.c .r1 span{font-size:12px;color:#86868b}
+.c.on .r1 span{color:#dbeafe}
+.c .pv{font-size:13px;color:#6e6e73;line-height:1.35;margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c.on .pv{color:#e6f0ff}
+.c.unread:before{content:"";position:absolute;left:6px;top:28px;width:10px;height:10px;border-radius:50%;background:#0a7cff}
+.c .tx{flex:1;min-width:0}
+.dv{height:1px;background:#ececef;margin:0 16px 0 80px}
+.conv{flex:1;display:flex;flex-direction:column;min-width:0}
+.ch{height:62px;border-bottom:1px solid #ececef;display:flex;align-items:center;padding:0 20px;gap:12px}
+.ch .nm{font-size:16px;font-weight:600}
+.ch .sb{font-size:12px;color:#86868b}
+.body{flex:1;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:0 24px 8px}
+.day{text-align:center;font-size:12px;color:#86868b;margin:12px 0 6px}
+.day b{font-weight:600}
+.row{display:flex;margin-top:3px}
+.row.me{justify-content:flex-end}
+.b{max-width:600px;padding:8px 14px;border-radius:19px;font-size:15px;line-height:1.38;position:relative}
+.them .b{background:#e9e9eb;color:#111}
+.me .b{background:#0a7cff;color:#fff}
+.gap{height:9px}
+.tap{position:absolute;top:-12px;width:28px;height:24px;border-radius:12px;background:#e9e9eb;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.status{text-align:right;font-size:11.5px;color:#86868b;margin-top:4px;padding-right:4px}
+.card{width:340px;border-radius:16px;overflow:hidden;border:1px solid #dedee3;background:#fff;color:#111}
+.input{height:64px;border-top:1px solid #ececef;display:flex;align-items:center;gap:12px;padding:0 20px}
+.field{flex:1;height:38px;border:1px solid #d2d2d7;border-radius:19px;display:flex;align-items:center;padding:0 14px;color:#8e8e93;font-size:14.5px}
+</style></head><body>
+
+<div class="top">
+ <div class="logo"><svg width="18" height="17" viewBox="0 0 18 17"><path d="M9 1C4.6 1 1 3.9 1 7.5c0 2.1 1.2 3.9 3 5.1-.2 1.4-.9 2.6-1.8 3.4 2 0 3.7-.8 4.8-1.8.6.1 1.3.2 2 .2 4.4 0 8-2.9 8-6.5S13.4 1 9 1z" fill="#fff"/></svg></div>
+ <span class="appn">Messages</span>
+ <div class="search"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="6" cy="6" r="4.6" fill="none" stroke="#86868b" stroke-width="1.6"/><path d="M9.5 9.5l3.5 3.5" stroke="#86868b" stroke-width="1.6" stroke-linecap="round"/></svg>Search messages</div>
+ <span style="flex:1"></span>
+ <span class="ib" style="border:1px solid #d2d2d7;background:#fff"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M11.5 1.5l3 3-8 8-3.8.8.8-3.8z" fill="none" stroke="#333" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+ <span class="av" style="width:32px;height:32px;background:#c2410c;font-size:12px">AC</span>
+</div>
+
+<div class="main">
+ <div class="list">
+  <div class="lh"><b>Conversations</b><span style="margin-left:auto">All ▾</span></div>
+  <div class="c on"><span class="av" style="width:46px;height:46px;background:#1d4ed8;font-size:16px">BK</span><div class="tx"><div class="r1"><b>Bob Kim</b><span>9:57 AM</span></div><div class="pv">Sure, I'll run the timer for every section.</div></div></div>
+  <div class="c unread"><span class="av" style="width:46px;height:46px;background:#7c3aed;font-size:16px">CD</span><div class="tx"><div class="r1"><b>Carol Diaz</b><span>9:31 AM</span></div><div class="pv">The P3 quote is in the comment on slide 6. Use the short version if the long one wraps.</div></div></div>
+  <div class="dv"></div>
+  <div class="c unread"><span class="av" style="width:46px;height:46px;background:linear-gradient(135deg,#f472b6,#db2777);font-size:16px">M</span><div class="tx"><div class="r1"><b>Mom</b><span>8:12 AM</span></div><div class="pv">Did you book your train home yet? Dad says the 19th is cheaper than the 20th.</div></div></div>
+  <div class="dv"></div>
+  <div class="c"><span class="av" style="width:46px;height:46px;background:#94a3b8"><svg width="22" height="22" viewBox="0 0 22 22"><path d="M6 3c-3 0-4 3-3.5 6 .4 2.5 1.5 3.5 2 6 .4 2.4 1 4 2 4s1.3-2 1.8-4c.4-1.4 1-2 2.7-2s2.3.6 2.7 2c.5 2 .8 4 1.8 4s1.6-1.6 2-4c.5-2.5 1.6-3.5 2-6 .5-3-.5-6-3.5-6-2 0-3 1-5 1S8 3 6 3z" fill="#fff"/></svg></span><div class="tx"><div class="r1"><b>Campus Dental</b><span>Yesterday</span></div><div class="pv">Reminder: your appointment is Fri, Dec 11 at 10:00 AM. Reply C to confirm.</div></div></div>
+  <div class="dv"></div>
+  <div class="c"><span class="av" style="width:46px;height:46px;background:linear-gradient(135deg,#fbbf24,#ea580c);font-size:16px">MP</span><div class="tx"><div class="r1"><b>Mia Park</b><span>Yesterday</span></div><div class="pv">brunch sunday at 11 still on? the place by the bookstore 🥞</div></div></div>
+  <div class="dv"></div>
+  <div class="c"><span class="av" style="width:46px;height:46px;background:#0f766e;font-size:16px">PN</span><div class="tx"><div class="r1"><b>Priya Nair (TA)</b><span>Saturday</span></div><div class="pv">Peer review forms are due Friday. The link is on the course site under Final project.</div></div></div>
+  <div class="dv"></div>
+  <div class="c"><span class="av" style="width:46px;height:46px;background:linear-gradient(135deg,#34d399,#059669);font-size:16px">D</span><div class="tx"><div class="r1"><b>Dad</b><span>Friday</span></div><div class="pv">Photo: Look who finally learned to sit 🐶</div></div></div>
+  <div class="dv"></div>
+  <div class="c"><span class="av" style="width:46px;height:46px;background:#a16207;font-size:16px">J</span><div class="tx"><div class="r1"><b>Jess (library desk)</b><span>Thursday</span></div><div class="pv">Could you take my shift on the 16th? I can do your Wednesday in January.</div></div></div>
+  <div class="dv"></div>
+  <div class="c"><span class="av" style="width:46px;height:46px;background:linear-gradient(135deg,#60a5fa,#6366f1);font-size:16px">HI</span><div class="tx"><div class="r1"><b>Hana Ito</b><span>Wednesday</span></div><div class="pv">I left the key under the plant, back Sunday night!</div></div></div>
+  <div class="dv"></div>
+  <div class="c"><span class="av" style="width:46px;height:46px;background:linear-gradient(135deg,#a3e635,#4d7c0f);font-size:16px">LM</span><div class="tx"><div class="r1"><b>Leo Martin</b><span>Dec 1</span></div><div class="pv">Do you have the PSYC 210 notes from today? I missed the first half.</div></div></div>
+ </div>
+
+ <div class="conv">
+  <div class="ch">
+   <span class="av" style="width:40px;height:40px;background:#1d4ed8;font-size:14px">BK</span>
+   <div><div class="nm">Bob Kim</div><div class="sb">Text message · Mobile</div></div>
+   <span style="flex:1"></span>
+   <span class="ib"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M5.5 2.5l2.4 3.2-1.6 2.2c1 2 2.6 3.6 4.6 4.6l2.2-1.6 3.2 2.4-1 2.8c-6.6.6-13-5.8-12.4-12.4z" fill="none" stroke="#0a7cff" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+   <span class="ib"><svg width="24" height="16" viewBox="0 0 24 16"><rect x="1" y="2" width="15" height="12" rx="3" fill="none" stroke="#0a7cff" stroke-width="1.6"/><path d="M17 7l5-3v8l-5-3z" fill="none" stroke="#0a7cff" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+   <span class="ib"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8.2" fill="none" stroke="#0a7cff" stroke-width="1.6"/><circle cx="10" cy="6.2" r="1.2" fill="#0a7cff"/><path d="M10 9v5.5" stroke="#0a7cff" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+  </div>
+  <div class="body">
+   <div class="day"><b>Yesterday</b> 9:26 PM</div>
+   <div class="row them"><div class="b">hey, are we rehearsing this week? I'm free Thursday after 4 and most of Friday</div></div>
+   <div class="gap"></div>
+   <div class="row me"><div class="b">Yes! B214 is booked for Thursday 4 to 6. Come when your lab ends, Carol and I will start with the slides.</div></div>
+   <div class="gap"></div>
+   <div class="row them"><div class="b">cool, I'll be there by 4:20. can we also do a full run with the live demo on Friday? the build still crashes sometimes on the lab iPad</div></div>
+   <div class="gap"></div>
+   <div class="row me"><div class="b">Good idea. Friday at 6, same room? I'm at Prof. Lee's office hours until 5.</div></div>
+   <div class="row them" style="margin-top:14px"><div class="b">6 works 👍<span class="tap" style="right:-18px">❤️</span></div></div>
+
+   <div class="day"><b>Today</b> 9:48 AM</div>
+   <div class="row me"><div class="card">
+    <div style="display:flex;gap:12px;padding:12px 14px;align-items:center">
+     <div style="width:50px;border-radius:9px;overflow:hidden;text-align:center;border:1px solid #e3e3e6;flex:none"><div style="background:#ef4444;color:#fff;font-size:10.5px;font-weight:700;padding:2px 0">DEC</div><div style="font-size:20px;font-weight:600;padding:2px 0 0">11</div><div style="font-size:10px;color:#86868b;padding-bottom:3px">FRI</div></div>
+     <div><div style="font-weight:600;font-size:14.5px">Full run-through</div><div style="font-size:13px;color:#555;margin-top:2px">6:00 to 7:20 PM · Room B214</div><div style="font-size:12px;color:#0b8043;margin-top:3px">● Team 4 calendar</div></div>
+    </div>
+    <div style="border-top:1px solid #ececef;text-align:center;padding:8px 0;color:#0a7cff;font-size:13.5px;font-weight:500">View event</div>
+   </div></div>
+   <div class="row me"><div class="b">Booked. On Saturday let's meet in the CS lobby at 9:30, half an hour before we start.</div></div>
+   <div class="gap"></div>
+   <div class="row them"><div class="b">ok. I'll bring the lab iPad, the clicker and a charger</div></div>
+   <div class="row them"><div class="b">can you time my demo part on Thursday? I want to know how long it really takes</div></div>
+   <div class="gap"></div>
+   <div class="row me"><div class="b">Sure, I'll run the timer for every section.</div></div>
+   <div class="status"><b style="font-weight:600">Read</b> 9:57 AM</div>
+   <div class="row them" style="margin-top:6px"><div class="b" style="padding:12px 16px;display:flex;gap:5px"><i style="width:8px;height:8px;border-radius:50%;background:#8e8e93;display:block"></i><i style="width:8px;height:8px;border-radius:50%;background:#a1a1a6;display:block"></i><i style="width:8px;height:8px;border-radius:50%;background:#c4c4c8;display:block"></i></div></div>
+  </div>
+  <div class="input">
+   <span class="ib" style="background:#ececef;border-radius:50%;width:34px;height:34px"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="#555" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+   <div class="field">Text message<span style="margin-left:auto;display:flex;gap:14px;align-items:center"><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="#8e8e93" stroke-width="1.5"/><circle cx="6.4" cy="7.4" r="1.1" fill="#8e8e93"/><circle cx="11.6" cy="7.4" r="1.1" fill="#8e8e93"/><path d="M5.8 10.6q3.2 3.2 6.4 0" fill="none" stroke="#8e8e93" stroke-width="1.4" stroke-linecap="round"/></svg><svg width="14" height="20" viewBox="0 0 14 20"><rect x="3.5" y="1" width="7" height="11" rx="3.5" fill="none" stroke="#8e8e93" stroke-width="1.5"/><path d="M1 9a6 6 0 0012 0M7 15v4" fill="none" stroke="#8e8e93" stroke-width="1.5" stroke-linecap="round"/></svg></span></div>
+  </div>
+ </div>
+</div>
+</body></html>

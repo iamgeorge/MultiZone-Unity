@@ -1,0 +1,71 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Sheets</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1520px;height:832px;overflow:hidden;background:#fff;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1f1f1f;font-size:12.5px}
+.top{height:52px;display:flex;align-items:center;padding:0 14px;gap:12px;background:#f9fbfd}
+.menu{display:flex;gap:14px;font-size:12.5px;color:#444}
+.av{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:600;flex:none}
+.tools{height:36px;background:#edf2fa;margin:0 10px;border-radius:18px;display:flex;align-items:center;gap:4px;padding:0 12px;color:#444}
+.t{padding:3px 7px}
+.sep{width:1px;height:20px;background:#c7c7c7;margin:0 5px}
+.fx{height:30px;display:flex;align-items:center;border-bottom:1px solid #e1e3e6;margin-top:4px}
+.fx .nm{width:90px;border-right:1px solid #e1e3e6;padding:0 10px;color:#444}
+.fx .f{padding:0 10px;color:#666;font-style:italic;width:30px}
+.grid{position:relative;height:710px;overflow:hidden}
+table{border-collapse:collapse;table-layout:fixed}
+td{border:1px solid #e2e2e2;height:24px;padding:0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+td.h{background:#f8f9fa;color:#555;text-align:center;font-size:11px}
+td.rn{background:#f8f9fa;color:#555;text-align:center;font-size:11px;width:44px}
+tr.hd td:not(.rn){background:#1f4e5f;color:#fff;font-weight:600}
+tr.sub td:not(.rn){background:#e6f2ef;font-weight:600;color:#1f4e5f}
+.sel{outline:2px solid #1a73e8;outline-offset:-2px;background:#e8f0fe!important}
+.pill{display:inline-block;padding:0 7px;border-radius:9px;font-size:11px;line-height:17px}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:40px;background:#f8f9fa;border-top:1px solid #dadce0;display:flex;align-items:center;gap:4px;padding-left:12px}
+.tab{padding:8px 16px;color:#444}
+.tab.on{background:#e1e9f7;color:#0b57d0;font-weight:600;border-radius:4px 4px 0 0}
+</style></head><body>
+<div class="top">
+ <svg width="26" height="32" viewBox="0 0 26 32"><path d="M2 2h15l7 7v21H2z" fill="#1e8e3e"/><path d="M17 2v7h7" fill="#8fd1a3"/><rect x="6" y="13" width="14" height="11" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M6 18.5h14M12 13v11" stroke="#fff" stroke-width="1.6"/></svg>
+ <div><div style="font-size:16px">Interview notes and tasks <span style="color:#888;font-size:12px">☆ ⧉ ☁</span></div>
+ <div class="menu"><span>File</span><span>Edit</span><span>View</span><span>Insert</span><span>Format</span><span>Data</span><span>Tools</span><span>Extensions</span><span>Help</span></div></div>
+ <div style="flex:1"></div>
+ <div style="display:flex"><span class="av" style="width:30px;height:30px;background:#7c3aed;font-size:11px;border:2px solid #fff">CD</span><span class="av" style="width:30px;height:30px;background:#c2410c;font-size:11px;border:2px solid #fff;margin-left:-8px">AC</span></div>
+ <span style="background:#c2e7ff;border-radius:18px;padding:8px 16px;font-weight:600">🔒 Share</span>
+</div>
+<div class="tools"><span class="t">↶</span><span class="t">↷</span><span class="t">⎙</span><span class="t">🖌</span><span class="sep"></span><span class="t">100% ▾</span><span class="sep"></span><span class="t">$</span><span class="t">%</span><span class="t">.0</span><span class="t">.00</span><span class="t">123 ▾</span><span class="sep"></span><span class="t">Default ▾</span><span class="sep"></span><span class="t">− 10 +</span><span class="sep"></span><span class="t"><b>B</b></span><span class="t"><i>I</i></span><span class="t"><s>S</s></span><span class="t">A</span><span class="sep"></span><span class="t">⊞</span><span class="t">⊟</span><span class="sep"></span><span class="t">≡</span><span class="t">⤓</span><span class="t">↵</span><span class="sep"></span><span class="t">🔗</span><span class="t">💬</span><span class="t">📊</span><span class="t">⏷</span><span class="t">Σ</span></div>
+<div class="fx"><div class="nm">D7</div><div class="f">fx</div><div>"Reminding people feels like being their mom. I'd rather just do it myself."</div></div>
+<div class="grid">
+<table>
+<colgroup><col style="width:44px"><col style="width:90px"><col style="width:150px"><col style="width:300px"><col style="width:470px"><col style="width:230px"><col style="width:236px"></colgroup>
+<tr><td class="rn"></td><td class="h">A</td><td class="h">B</td><td class="h">C</td><td class="h">D</td><td class="h">E</td><td class="h">F</td></tr>
+<tr class="hd"><td class="rn">1</td><td>Participant</td><td>Role</td><td>Pain point</td><td>Quote</td><td>Follow-up</td><td>Theme</td></tr>
+<tr><td class="rn">2</td><td>P1</td><td>CS junior</td><td>Tasks lost in the group chat</td><td>"By Thursday nobody can find what we agreed on Monday."</td><td>Ask for chat screenshot</td><td><span class="pill" style="background:#dbeafe;color:#1e40af">Visibility</span></td></tr>
+<tr><td class="rn">3</td><td>P2</td><td>Design sophomore</td><td>Unclear who owns slides</td><td>"I made the slides and so did Sam. Two decks."</td><td>Done</td><td><span class="pill" style="background:#fde68a;color:#92400e">Ownership</span></td></tr>
+<tr><td class="rn">4</td><td>P3</td><td>Psych senior</td><td>Duplicate work, missing intro</td><td>"Half the time two of us do the same part and nobody does the intro."</td><td>Use quote on slide 6</td><td><span class="pill" style="background:#fde68a;color:#92400e">Ownership</span></td></tr>
+<tr><td class="rn">5</td><td>P4</td><td>Business junior</td><td>Last minute surprises</td><td>"I only found out the survey wasn't done the night before."</td><td>—</td><td><span class="pill" style="background:#fecaca;color:#991b1b">Late surprises</span></td></tr>
+<tr><td class="rn">6</td><td>P5</td><td>CS sophomore</td><td>Too many tools</td><td>"We had a board, a doc, and a chat. Nobody checked the board."</td><td>Ask which board app</td><td><span class="pill" style="background:#dbeafe;color:#1e40af">Visibility</span></td></tr>
+<tr><td class="rn">7</td><td>P6</td><td>Nursing junior</td><td>Reminding feels awkward</td><td class="sel">"Reminding people feels like being their mom. I'd rather just do it myself."</td><td>Use in "Nudge" goal</td><td><span class="pill" style="background:#e9d5ff;color:#6b21a8">Social cost</span></td></tr>
+<tr><td class="rn">8</td><td>P7</td><td>Econ senior</td><td>Uneven workload</td><td>"One person always ends up carrying the project."</td><td>Peer review link?</td><td><span class="pill" style="background:#fde68a;color:#92400e">Ownership</span></td></tr>
+<tr><td class="rn">9</td><td>P8</td><td>CS junior</td><td>No shared deadlines</td><td>"Everyone had a different due date in their head."</td><td>—</td><td><span class="pill" style="background:#fecaca;color:#991b1b">Late surprises</span></td></tr>
+<tr><td class="rn">10</td><td>P9</td><td>Design junior</td><td>Setup takes too long</td><td>"By the time we set up the app, the meeting was over."</td><td>Time the join flow</td><td><span class="pill" style="background:#d1fae5;color:#065f46">Setup</span></td></tr>
+<tr><td class="rn">11</td><td>P10</td><td>Bio sophomore</td><td>Reminders ignored</td><td>"I mute the group chat. Too many messages."</td><td>—</td><td><span class="pill" style="background:#e9d5ff;color:#6b21a8">Social cost</span></td></tr>
+<tr><td class="rn">12</td><td>P11</td><td>CS senior</td><td>Hard to see progress</td><td>"I want to see if we're on track without asking."</td><td>Progress bar idea</td><td><span class="pill" style="background:#dbeafe;color:#1e40af">Visibility</span></td></tr>
+<tr><td class="rn">13</td><td>P12</td><td>Math junior</td><td>New member joins late</td><td>"I joined week 3 and had no idea what was left."</td><td>Join with code</td><td><span class="pill" style="background:#d1fae5;color:#065f46">Setup</span></td></tr>
+<tr><td class="rn">14</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr class="sub"><td class="rn">15</td><td>Task</td><td>Owner</td><td>Due</td><td>Status</td><td>Notes</td><td></td></tr>
+<tr><td class="rn">16</td><td>Slides</td><td>Alice Chen</td><td>Dec 11</td><td><span class="pill" style="background:#fef3c7;color:#92400e">In progress</span></td><td>PDF to Prof. Lee by 6 PM</td><td></td></tr>
+<tr><td class="rn">17</td><td>Demo + video</td><td>Bob Kim</td><td>Dec 10</td><td><span class="pill" style="background:#fef3c7;color:#92400e">In progress</span></td><td>Build 41 on lab iPad</td><td></td></tr>
+<tr><td class="rn">18</td><td>Report: sec 1 to 3</td><td>Carol Diaz</td><td>Dec 13</td><td><span class="pill" style="background:#fef3c7;color:#92400e">In progress</span></td><td>Related work needs cites</td><td></td></tr>
+<tr><td class="rn">19</td><td>Report: sec 4 to 6</td><td>Bob Kim</td><td>Dec 13</td><td><span class="pill" style="background:#e5e7eb;color:#374151">Not started</span></td><td></td><td></td></tr>
+<tr><td class="rn">20</td><td>Rehearsal</td><td>Everyone</td><td>Dec 10</td><td><span class="pill" style="background:#e5e7eb;color:#374151">Not started</span></td><td>Room B214, 4 PM</td><td></td></tr>
+<tr><td class="rn">21</td><td>Peer review form</td><td>Everyone</td><td>Dec 11</td><td><span class="pill" style="background:#d1fae5;color:#065f46">Done (Carol)</span></td><td></td><td></td></tr>
+<tr><td class="rn">22</td><td>Final report submit</td><td>Carol Diaz</td><td>Dec 14</td><td><span class="pill" style="background:#e5e7eb;color:#374151">Not started</span></td><td>Course site upload</td><td></td></tr>
+<tr><td class="rn">23</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="rn">24</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="rn">25</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr><td class="rn">26</td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<div class="tabs"><span style="font-size:18px;color:#666;padding:0 8px">＋ ☰</span><span class="tab on">Interviews ▾</span><span class="tab">Themes</span><span class="tab">Usability test</span><span class="tab">Old (Oct)</span><span style="margin-left:auto;margin-right:16px;color:#555">Count: 1</span></div>
+</div>
+</body></html>

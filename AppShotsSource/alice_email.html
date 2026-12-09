@@ -1,0 +1,125 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Mail</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1520px;height:832px;overflow:hidden;background:#fff;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1d1d1f;font-size:13px}
+.app{height:736px;display:flex;flex-direction:column;border-bottom:1px solid #e3e3e6}
+.strip{height:96px;background:#fff}
+.top{height:52px;background:#f6f6f8;border-bottom:1px solid #dedee2;display:flex;align-items:center;padding:0 16px;gap:14px}
+.top .logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px;width:208px}
+.search{flex:0 0 420px;height:32px;background:#e9e9ee;border-radius:8px;display:flex;align-items:center;padding:0 10px;color:#86868b;gap:8px}
+.tbtn{height:30px;padding:0 12px;border-radius:6px;border:1px solid #d2d2d7;background:#fff;display:flex;align-items:center;gap:6px;font-size:12.5px;color:#333}
+.av{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:600;flex:none}
+.main{flex:1;display:flex;min-height:0}
+.side{width:200px;background:#f6f6f8;border-right:1px solid #e3e3e6;padding:12px 8px}
+.compose{display:flex;align-items:center;gap:8px;background:#0a66d8;color:#fff;border-radius:8px;padding:9px 12px;font-weight:600;margin-bottom:12px}
+.f{display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:6px;color:#333;font-size:13px}
+.f.on{background:#dde8fb;color:#0a4fb0;font-weight:600}
+.f .n{margin-left:auto;font-size:11.5px;color:#6e6e73}
+.f.on .n{color:#0a4fb0}
+.sec{font-size:11px;color:#86868b;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:14px 10px 4px}
+.dot{width:9px;height:9px;border-radius:3px;flex:none}
+.list{width:420px;border-right:1px solid #e3e3e6;display:flex;flex-direction:column}
+.lh{height:40px;display:flex;align-items:center;padding:0 14px;border-bottom:1px solid #ececef;gap:10px;font-size:12px;color:#6e6e73}
+.lh b{color:#1d1d1f;font-size:14px}
+.m{padding:9px 14px 9px 26px;border-bottom:1px solid #f0f0f2;position:relative}
+.m .r1{display:flex;justify-content:space-between;font-size:13px}
+.m .s{font-size:12.5px;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m .p{font-size:12px;color:#6e6e73;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.m .t{font-size:11.5px;color:#86868b}
+.m.unread .r1 span:first-child,.m.unread .s{font-weight:600}
+.m.unread:before{content:"";position:absolute;left:10px;top:15px;width:8px;height:8px;border-radius:50%;background:#0a66d8}
+.m.sel{background:#e8f0fd}
+.tag{display:inline-block;font-size:10.5px;padding:0 6px;border-radius:4px;margin-left:4px;font-weight:500}
+.read{flex:1;display:flex;flex-direction:column;min-width:0}
+.rbar{height:40px;border-bottom:1px solid #ececef;display:flex;align-items:center;gap:6px;padding:0 16px;color:#555}
+.ib{width:30px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center}
+.body{padding:20px 28px;overflow:hidden}
+h1{font-size:21px;font-weight:600;margin-bottom:12px}
+.hdr{display:flex;gap:12px;align-items:flex-start;padding-bottom:14px;border-bottom:1px solid #ececef}
+.hdr .who{flex:1;font-size:13px;line-height:1.5}
+.hdr .who .g{color:#6e6e73}
+.txt{padding-top:16px;font-size:14px;line-height:1.6;color:#222;max-width:820px}
+.txt p{margin-bottom:11px}
+.txt ul{margin:0 0 11px 22px}
+.sig{color:#555;font-size:13px;line-height:1.45;border-top:1px dashed #ddd;padding-top:10px;margin-top:4px}
+.att{display:flex;gap:10px;margin-top:14px}
+.file{border:1px solid #dcdce0;border-radius:8px;padding:8px 12px;display:flex;align-items:center;gap:10px;font-size:12.5px}
+</style></head><body>
+<div class="app">
+ <div class="top">
+  <div class="logo"><svg width="26" height="26" viewBox="0 0 26 26"><rect width="26" height="26" rx="6" fill="#2f7cf6"/><path d="M5 8h16v11H5z" fill="#fff"/><path d="M5 8l8 6 8-6" fill="none" stroke="#2f7cf6" stroke-width="1.6"/></svg>Mail</div>
+  <div class="search"><svg width="14" height="14" viewBox="0 0 14 14"><circle cx="6" cy="6" r="4.5" fill="none" stroke="#86868b" stroke-width="1.5"/><path d="M9.5 9.5L13 13" stroke="#86868b" stroke-width="1.5"/></svg>Search mail</div>
+  <div class="tbtn">Filter</div>
+  <div style="flex:1"></div>
+  <div class="tbtn">Reply all</div><div class="tbtn">Forward</div>
+  <span class="av" style="width:30px;height:30px;background:#c2410c;font-size:12px">AC</span>
+ </div>
+ <div class="main">
+  <div class="side">
+   <div class="compose"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 12l1-3 7-7 2 2-7 7z" fill="#fff"/></svg>New message</div>
+   <div class="f on"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M2 9l2-6h8l2 6v4H2z" fill="none" stroke="#0a4fb0" stroke-width="1.4"/><path d="M2 9h4l1 2h2l1-2h4" fill="none" stroke="#0a4fb0" stroke-width="1.4"/></svg>Inbox<span class="n">14</span></div>
+   <div class="f"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M8 2l1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 11.3 4.3 13.3l.8-4.1L2 6.3l4.2-.5z" fill="none" stroke="#555" stroke-width="1.3"/></svg>Starred<span class="n">3</span></div>
+   <div class="f"><svg width="15" height="15" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#555" stroke-width="1.3"/><path d="M8 4.5V8l2.5 1.5" stroke="#555" stroke-width="1.3" fill="none"/></svg>Snoozed</div>
+   <div class="f"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M2 8l12-5-4 11-2-4z" fill="none" stroke="#555" stroke-width="1.3"/></svg>Sent</div>
+   <div class="f"><svg width="15" height="15" viewBox="0 0 16 16"><rect x="3" y="2" width="10" height="12" rx="1" fill="none" stroke="#555" stroke-width="1.3"/></svg>Drafts<span class="n">2</span></div>
+   <div class="f"><svg width="15" height="15" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="3" fill="none" stroke="#555" stroke-width="1.3"/><path d="M3 6v7h10V6" fill="none" stroke="#555" stroke-width="1.3"/></svg>Archive</div>
+   <div class="f"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M3 4h10M6 4V2h4v2M4 4l1 10h6l1-10" fill="none" stroke="#555" stroke-width="1.3"/></svg>Trash</div>
+   <div class="sec">Labels</div>
+   <div class="f"><span class="dot" style="background:#7c3aed"></span>HCI 305<span class="n">6</span></div>
+   <div class="f"><span class="dot" style="background:#16a34a"></span>StudyBuddy</div>
+   <div class="f"><span class="dot" style="background:#f59e0b"></span>Internship</div>
+   <div class="f"><span class="dot" style="background:#0ea5e9"></span>Library</div>
+   <div class="f"><span class="dot" style="background:#ec4899"></span>Studio</div>
+   <div class="f"><span class="dot" style="background:#94a3b8"></span>Receipts</div>
+  </div>
+  <div class="list">
+   <div class="lh"><b>Inbox</b><span>14 unread</span><span style="margin-left:auto">Newest first</span></div>
+   <div class="m unread"><div class="r1"><span>Design Comments</span><span class="t">9:42 AM</span></div><div class="s">Bob Kim commented on "StudyBuddy screens"</div><div class="p">"Can the share sheet show who already has access? Right now it is hard to…"</div></div>
+   <div class="m unread"><div class="r1"><span>Bob Kim</span><span class="t">9:15 AM</span></div><div class="s">Re: demo build on the lab iPad<span class="tag" style="background:#dcfce7;color:#166534">StudyBuddy</span></div><div class="p">Pushed v2 to TestFlight. Class code CS305 should work now, can you try…</div></div>
+   <div class="m"><div class="r1"><span>Priya Nair (TA)</span><span class="t">Yesterday</span></div><div class="s">Peer review forms for Team 4<span class="tag" style="background:#ede9fe;color:#5b21b6">HCI 305</span></div><div class="p">Hi all, please fill in the peer review form by Friday. Link is on the course…</div></div>
+   <div class="m unread"><div class="r1"><span>Campus Library</span><span class="t">Dec 5</span></div><div class="s">Item due soon: "The Design of Everyday Things"</div><div class="p">Your loan is due Dec 9, 2026. Renew online or return to the front desk.</div></div>
+   <div class="m"><div class="r1"><span>HCI 305 Course Site</span><span class="t">Dec 4</span></div><div class="s">Announcement: rubric for the final report<span class="tag" style="background:#ede9fe;color:#5b21b6">HCI 305</span></div><div class="p">The grading rubric for the final report (due Dec 14) is now posted…</div></div>
+   <div class="m"><div class="r1"><span>Carol Diaz</span><span class="t">Dec 3</span></div><div class="s">Interview quotes for the slides</div><div class="p">I pulled six quotes from the notes sheet, marked the two I like best…</div></div>
+   <div class="m"><div class="r1"><span>Design Comments</span><span class="t">Dec 2</span></div><div class="s">3 new comments on "Task board v4"</div><div class="p">Bob Kim: "Swipe to complete conflicts with the iOS back gesture"…</div></div>
+   <div class="m sel"><div class="r1"><span>Prof. Lee</span><span class="t">Nov 3</span></div><div class="s">Final presentations moved to Dec 12<span class="tag" style="background:#ede9fe;color:#5b21b6">HCI 305</span></div><div class="p">Hi Team 4, a quick update on the schedule for the final presentations…</div></div>
+   <div class="m"><div class="r1"><span>Career Center</span><span class="t">Nov 2</span></div><div class="s">UX internship info session, Nov 10</div><div class="p">Join recruiters from local studios for a Q&amp;A on portfolios and…</div></div>
+   <div class="m"><div class="r1"><span>Studio Booking</span><span class="t">Oct 30</span></div><div class="s">Confirmed: Room B214, Dec 10, 4:00 PM</div><div class="p">Your booking for "Team 4 rehearsal" is confirmed. Please return the…</div></div>
+  </div>
+  <div class="read">
+   <div class="rbar">
+    <div class="ib"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="3" fill="none" stroke="#555" stroke-width="1.3"/><path d="M3 6v7h10V6" fill="none" stroke="#555" stroke-width="1.3"/></svg></div>
+    <div class="ib"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 4h10M6 4V2h4v2M4 4l1 10h6l1-10" fill="none" stroke="#555" stroke-width="1.3"/></svg></div>
+    <div class="ib"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 5h12v8H2zM2 5l6 4 6-4" fill="none" stroke="#555" stroke-width="1.3"/></svg></div>
+    <div class="ib"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 2l1.8 3.8 4.2.5-3.1 2.9.8 4.1L8 11.3 4.3 13.3l.8-4.1L2 6.3l4.2-.5z" fill="#f5b301" stroke="#e0a100" stroke-width="1"/></svg></div>
+    <span style="margin-left:auto;font-size:12px;color:#86868b">8 of 214</span>
+   </div>
+   <div class="body">
+    <h1>Final presentations moved to Dec 12</h1>
+    <div class="hdr">
+     <span class="av" style="width:40px;height:40px;background:#0f766e;font-size:15px">PL</span>
+     <div class="who"><b>Prof. Lee</b> <span class="g">&lt;lee@cs.example.edu&gt;</span><br><span class="g">To:</span> HCI 305 Team 4 &nbsp;<span class="g">Cc:</span> Priya Nair (TA)</div>
+     <div style="font-size:12px;color:#86868b;text-align:right">Tue, Nov 3, 2026, 4:18 PM</div>
+    </div>
+    <div class="txt">
+     <p>Hi Team 4,</p>
+     <p>A quick update on the final presentations. The department needs the lecture hall on Dec 10, so all HCI 305 final presentations are moving to <b>Saturday, Dec 12</b>, in Room 1120 of the Computer Science building, starting at 10:00 AM.</p>
+     <p>Because more teams now share one morning, the schedule has changed and each team has a shorter slot than the one listed in the syllabus. After your talk there will be 3 minutes for questions from the class and the teaching staff.</p>
+     <ul>
+      <li>Please send me your final slides as a PDF by Dec 11 at 6:00 PM.</li>
+      <li>If you run a live demo, bring a backup video in case the Wi-Fi is slow.</li>
+      <li>The speaking order will be posted on the course site next week.</li>
+     </ul>
+     <p>Let me know if anyone on the team has an exam conflict that morning.</p>
+     <div class="sig">Best,<br><b>Prof. Jordan Lee</b><br>HCI 305: Interaction Design, Fall 2026<br>Department of Computer Science · Office hours Tue 2 to 4 PM, Room 3045</div>
+     <div class="att">
+      <div class="file"><svg width="24" height="28" viewBox="0 0 24 28"><path d="M2 1h14l6 6v20H2z" fill="#fee2e2" stroke="#dc2626"/><text x="5" y="21" font-size="7" font-weight="700" fill="#dc2626" font-family="Helvetica">PDF</text></svg><div><b>Final_presentation_schedule.pdf</b><br><span style="color:#86868b">84 KB</span></div></div>
+      <div class="file"><svg width="24" height="28" viewBox="0 0 24 28"><path d="M2 1h14l6 6v20H2z" fill="#dbeafe" stroke="#2563eb"/><text x="4" y="21" font-size="7" font-weight="700" fill="#2563eb" font-family="Helvetica">DOC</text></svg><div><b>Presentation_rubric_v2.docx</b><br><span style="color:#86868b">31 KB</span></div></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</div>
+<div class="strip"></div>
+</body></html>

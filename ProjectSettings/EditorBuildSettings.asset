@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/MultiZone/Scenes/MultiZone Part 1.unity
+    guid: c11efa1acf3a24183b4438056752756e
+  - enabled: 1
+    path: Assets/MultiZone/Scenes/MultiZone Part 2.unity
+    guid: 4a9a22da417f44852a062cdf547ff01d
+  m_configObjects:
+    UnityEditor.XR.VisionOS.VisionOSSettings: {fileID: 11400000, guid: a02d7d66c7c5c4672b20c90867c1440b, type: 2}
+    com.unity.input.settings: {fileID: 11400000, guid: 490f30f928a9e48ca9b90e447524da8e, type: 2}
+    com.unity.polyspatial.xr.xr_settings: {fileID: 11400000, guid: 11b5653a79d6d4b0295ce8f00e8c4d0b, type: 2}
+    com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 32ff9f99684ec4419b9997444e0e7dc5, type: 2}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: a2dc2541107044da9a5731d6b22f14d2, type: 2}
+  m_UseUCBPForAssetBundles: 0

@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Code</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1520px;height:832px;overflow:hidden;background:#1e1e1e;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#ccc;font-size:12.5px}
+.title{height:32px;background:#2b2b2b;display:flex;align-items:center;justify-content:center;color:#aaa;font-size:12px;border-bottom:1px solid #111;position:relative}
+.title .dots{position:absolute;left:12px;display:flex;gap:8px}
+.title .dots i{width:12px;height:12px;border-radius:50%;display:block}
+.main{display:flex;height:778px}
+.act{width:48px;background:#2a2a2a;display:flex;flex-direction:column;align-items:center;gap:22px;padding-top:14px}
+.tree{width:250px;background:#252526;overflow:hidden}
+.tree .h{padding:9px 16px;font-size:11px;letter-spacing:.06em;color:#bbb}
+.f{padding:2px 0;white-space:nowrap;display:flex;align-items:center;gap:5px;height:22px}
+.f.sel{background:#37373d}
+.ic{display:inline-block;width:14px;text-align:center;font-size:10px;font-weight:700}
+.ed{flex:1;display:flex;flex-direction:column;min-width:0}
+.tabs{height:35px;background:#252526;display:flex}
+.tab{padding:0 14px;display:flex;align-items:center;gap:6px;border-right:1px solid #1e1e1e;color:#999}
+.tab.on{background:#1e1e1e;color:#fff;border-top:1px solid #3794ff}
+.crumb{height:22px;padding:0 16px;color:#999;font-size:11.5px;display:flex;align-items:center}
+.code{flex:1;font-family:Menlo,Monaco,monospace;font-size:12.5px;line-height:19px;display:flex;overflow:hidden}
+.ln{width:52px;text-align:right;padding-right:16px;color:#6e7681}
+.src{white-space:pre;color:#d4d4d4}
+.k{color:#569cd6}.c{color:#c586c0}.s{color:#ce9178}.t{color:#4ec9b0}.f2{color:#dcdcaa}.v{color:#9cdcfe}.cm{color:#6a9955}.n{color:#b5cea8}.tg{color:#4fc1ff}
+.term{height:236px;background:#1e1e1e;border-top:1px solid #333;display:flex;flex-direction:column}
+.tt{display:flex;gap:20px;padding:8px 16px;font-size:11px;color:#999;letter-spacing:.04em}
+.tt .on{color:#fff;border-bottom:1px solid #fff;padding-bottom:3px}
+.out{font-family:Menlo,monospace;font-size:12px;line-height:17px;padding:0 16px;white-space:pre;color:#ccc}
+.pass{background:#3fb950;color:#000;padding:0 4px;font-weight:700}
+.g{color:#3fb950}.dim{color:#888}.y{color:#d29922}
+.status{height:22px;background:#007acc;color:#fff;display:flex;align-items:center;gap:16px;padding:0 10px;font-size:11.5px}
+.mini{width:70px;background:#1e1e1e;border-left:1px solid #2a2a2a;padding:4px 6px}
+.mini i{display:block;height:2px;margin:2px 0;background:#3a3d41}
+</style></head><body>
+<div class="title"><div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>TaskBoard.tsx · studybuddy</div>
+<div class="main">
+ <div class="act">
+  <svg width="24" height="24"><path d="M5 3h9l5 5v13H5z" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+  <svg width="24" height="24"><circle cx="10" cy="10" r="6" fill="none" stroke="#888" stroke-width="1.5"/><path d="M15 15l5 5" stroke="#888" stroke-width="1.5"/></svg>
+  <svg width="24" height="24"><circle cx="7" cy="6" r="2.5" fill="none" stroke="#888" stroke-width="1.5"/><circle cx="7" cy="18" r="2.5" fill="none" stroke="#888" stroke-width="1.5"/><circle cx="17" cy="9" r="2.5" fill="none" stroke="#888" stroke-width="1.5"/><path d="M7 8.5v7M17 11.5c0 4-10 2-10 4" fill="none" stroke="#888" stroke-width="1.5"/></svg>
+  <svg width="24" height="24"><path d="M6 4l14 8-14 8z" fill="none" stroke="#888" stroke-width="1.5"/></svg>
+  <svg width="24" height="24"><rect x="4" y="4" width="7" height="7" fill="none" stroke="#888" stroke-width="1.5"/><rect x="13" y="4" width="7" height="7" fill="none" stroke="#888" stroke-width="1.5"/><rect x="4" y="13" width="7" height="7" fill="none" stroke="#888" stroke-width="1.5"/><rect x="13" y="13" width="7" height="7" fill="none" stroke="#888" stroke-width="1.5"/></svg>
+ </div>
+ <div class="tree">
+  <div class="h">EXPLORER</div>
+  <div class="f" style="padding-left:6px;font-weight:700;font-size:11px">⌄ STUDYBUDDY</div>
+  <div class="f" style="padding-left:14px">› .github</div>
+  <div class="f" style="padding-left:14px">› node_modules</div>
+  <div class="f" style="padding-left:14px">› public</div>
+  <div class="f" style="padding-left:14px">⌄ src</div>
+  <div class="f" style="padding-left:24px">› api</div>
+  <div class="f" style="padding-left:24px">⌄ components</div>
+  <div class="f" style="padding-left:36px"><span class="ic" style="color:#4fc1ff">⚛</span>AssignSheet.tsx</div>
+  <div class="f" style="padding-left:36px"><span class="ic" style="color:#4fc1ff">⚛</span>ClassCodeJoin.tsx</div>
+  <div class="f" style="padding-left:36px"><span class="ic" style="color:#4fc1ff">⚛</span>OwnerChip.tsx</div>
+  <div class="f" style="padding-left:36px"><span class="ic" style="color:#4fc1ff">⚛</span>ShareSheet.tsx <span style="margin-left:auto;margin-right:12px;color:#e2c08d">M</span></div>
+  <div class="f sel" style="padding-left:36px;color:#fff"><span class="ic" style="color:#4fc1ff">⚛</span>TaskBoard.tsx <span style="margin-left:auto;margin-right:12px;color:#e2c08d">M</span></div>
+  <div class="f" style="padding-left:36px"><span class="ic" style="color:#4fc1ff">⚛</span>TaskCard.tsx</div>
+  <div class="f" style="padding-left:36px"><span class="ic" style="color:#3178c6">TS</span>TaskBoard.test.tsx <span style="margin-left:auto;margin-right:12px;color:#73c991">U</span></div>
+  <div class="f" style="padding-left:24px">› hooks</div>
+  <div class="f" style="padding-left:24px">› notifications</div>
+  <div class="f" style="padding-left:24px">⌄ store</div>
+  <div class="f" style="padding-left:36px"><span class="ic" style="color:#3178c6">TS</span>boardStore.ts</div>
+  <div class="f" style="padding-left:36px"><span class="ic" style="color:#3178c6">TS</span>types.ts</div>
+  <div class="f" style="padding-left:24px"><span class="ic" style="color:#4fc1ff">⚛</span>App.tsx</div>
+  <div class="f" style="padding-left:24px"><span class="ic" style="color:#3178c6">TS</span>main.tsx</div>
+  <div class="f" style="padding-left:14px"><span class="ic" style="color:#cbcb41">{}</span>package.json</div>
+  <div class="f" style="padding-left:14px"><span class="ic" style="color:#3178c6">TS</span>vite.config.ts</div>
+  <div class="f" style="padding-left:14px"><span class="ic" style="color:#519aba">ⓘ</span>README.md</div>
+  <div class="f" style="padding-left:6px;font-weight:700;font-size:11px;margin-top:8px">› OUTLINE</div>
+  <div class="f" style="padding-left:6px;font-weight:700;font-size:11px">› TIMELINE</div>
+ </div>
+ <div class="ed">
+  <div class="tabs"><div class="tab on"><span style="color:#4fc1ff">⚛</span>TaskBoard.tsx ●</div><div class="tab"><span style="color:#4fc1ff">⚛</span>ShareSheet.tsx</div><div class="tab"><span style="color:#3178c6">TS</span>boardStore.ts</div><div class="tab"><span style="color:#3178c6">TS</span>TaskBoard.test.tsx</div></div>
+  <div class="crumb">src › components › TaskBoard.tsx › TaskBoard</div>
+  <div style="display:flex;flex:1;min-height:0">
+  <div class="code"><div class="ln">12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26<br>27<br>28<br>29<br>30<br>31<br>32<br>33<br>34<br>35<br>36</div><div class="src"><span class="c">import</span> { <span class="v">useBoardStore</span> } <span class="c">from</span> <span class="s">'../store/boardStore'</span>;
+<span class="c">import</span> <span class="k">type</span> { <span class="t">Task</span>, <span class="t">TaskStatus</span> } <span class="c">from</span> <span class="s">'../store/types'</span>;
+
+<span class="k">const</span> <span class="v">COLUMNS</span>: <span class="t">TaskStatus</span>[] = [<span class="s">'todo'</span>, <span class="s">'doing'</span>, <span class="s">'done'</span>];
+
+<span class="k">export function</span> <span class="f2">TaskBoard</span>({ <span class="v">boardId</span> }: { <span class="v">boardId</span>: <span class="t">string</span> }) {
+  <span class="k">const</span> { <span class="v">tasks</span>, <span class="v">assign</span>, <span class="v">members</span> } = <span class="f2">useBoardStore</span>(<span class="v">boardId</span>);
+  <span class="k">const</span> [<span class="v">filter</span>, <span class="v">setFilter</span>] = <span class="f2">useState</span>&lt;<span class="t">Filter</span>&gt;(<span class="s">'all'</span>);
+  <span class="k">const</span> [<span class="v">picking</span>, <span class="v">setPicking</span>] = <span class="f2">useState</span>&lt;<span class="t">Task</span> | <span class="k">null</span>&gt;(<span class="k">null</span>);
+
+  <span class="cm">// Long press opens the assign sheet (swipe clashed with iOS back gesture)</span>
+  <span class="k">const</span> <span class="v">onLongPress</span> = <span class="f2">useCallback</span>((<span class="v">t</span>: <span class="t">Task</span>) =&gt; <span class="f2">setPicking</span>(<span class="v">t</span>), []);
+
+  <span class="k">const</span> <span class="v">visible</span> = <span class="f2">useMemo</span>(() =&gt; <span class="f2">applyFilter</span>(<span class="v">tasks</span>, <span class="v">filter</span>), [<span class="v">tasks</span>, <span class="v">filter</span>]);
+
+  <span class="c">return</span> (
+    &lt;<span class="tg">View</span> <span class="v">style</span>={<span class="v">styles</span>.<span class="v">board</span>}&gt;
+      &lt;<span class="t">FilterChips</span> <span class="v">value</span>={<span class="v">filter</span>} <span class="v">onChange</span>={<span class="v">setFilter</span>} <span class="v">counts</span>={<span class="f2">countBy</span>(<span class="v">tasks</span>)} /&gt;
+      {<span class="v">COLUMNS</span>.<span class="f2">map</span>((<span class="v">col</span>) =&gt; (
+        &lt;<span class="t">Column</span> <span class="v">key</span>={<span class="v">col</span>} <span class="v">title</span>={<span class="f2">label</span>(<span class="v">col</span>)}&gt;
+          {<span class="v">visible</span>.<span class="f2">filter</span>((<span class="v">t</span>) =&gt; <span class="v">t</span>.<span class="v">status</span> === <span class="v">col</span>).<span class="f2">map</span>((<span class="v">t</span>) =&gt; (
+            &lt;<span class="t">TaskCard</span> <span class="v">key</span>={<span class="v">t</span>.<span class="v">id</span>} <span class="v">task</span>={<span class="v">t</span>} <span class="v">onLongPress</span>={<span class="v">onLongPress</span>} /&gt;
+          ))}
+        &lt;/<span class="t">Column</span>&gt;</div></div>
+  <div class="mini"><i style="width:40px"></i><i style="width:50px"></i><i style="width:20px"></i><i style="width:44px"></i><i style="width:30px"></i><i style="width:52px"></i><i style="width:48px"></i><i style="width:36px"></i><i style="width:56px;background:#264f78"></i><i style="width:40px;background:#264f78"></i><i style="width:46px"></i><i style="width:22px"></i><i style="width:50px"></i><i style="width:38px"></i><i style="width:44px"></i><i style="width:30px"></i><i style="width:52px"></i><i style="width:26px"></i><i style="width:48px"></i><i style="width:34px"></i><i style="width:50px"></i><i style="width:20px"></i><i style="width:42px"></i><i style="width:36px"></i><i style="width:30px"></i><i style="width:46px"></i></div>
+  </div>
+  <div class="term">
+   <div class="tt"><span>PROBLEMS</span><span>OUTPUT</span><span>DEBUG CONSOLE</span><span class="on">TERMINAL</span><span>PORTS</span><span style="margin-left:auto">zsh ＋ ⌄ 🗑</span></div>
+<div class="out"><span class="g">bob@mbp</span> <span class="tg">studybuddy</span> <span class="dim">(feat/long-press-assign)</span> $ npm test -- TaskBoard
+
+ <span class="pass"> PASS </span> src/components/TaskBoard.test.tsx <span class="dim">(1.84 s)</span>
+  TaskBoard
+    <span class="g">✓</span> renders three columns with task counts <span class="dim">(41 ms)</span>
+    <span class="g">✓</span> long press opens the assign sheet <span class="dim">(63 ms)</span>
+    <span class="g">✓</span> assigning a member updates the owner chip <span class="dim">(28 ms)</span>
+    <span class="g">✓</span> "Late" filter shows an empty state with a 0 count <span class="dim">(19 ms)</span>
+
+<b>Test Suites:</b> <span class="g">1 passed</span>, 1 total    <b>Tests:</b> <span class="g">4 passed</span>, 4 total    <b>Time:</b> 2.31 s
+<span class="g">bob@mbp</span> <span class="tg">studybuddy</span> <span class="dim">(feat/long-press-assign)</span> $ <span style="background:#ccc">&nbsp;</span></div>
+  </div>
+ </div>
+</div>
+<div class="status"><span>⎇ feat/long-press-assign*</span><span>⟳ 0↓ 2↑</span><span>⊗ 0 ⚠ 1</span><span style="margin-left:auto">Ln 24, Col 38</span><span>Spaces: 2</span><span>UTF-8</span><span>TypeScript JSX</span><span>Prettier ✓</span></div>
+</body></html>

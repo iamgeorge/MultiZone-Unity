@@ -1,0 +1,177 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Tasks</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1520px;height:832px;overflow:hidden;background:#fff;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1f2328;font-size:12.5px}
+.top{height:52px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid #e4e6eb}
+.srch{width:300px;height:30px;border-radius:7px;background:#f1f3f6;display:flex;align-items:center;gap:7px;padding:0 10px;color:#8a919c;font-size:12.5px}
+.av{border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:600;flex:none}
+.main{display:flex;height:780px}
+.side{width:220px;background:#f7f8fa;border-right:1px solid #e4e6eb;padding:14px 10px;overflow:hidden}
+.sh{font-size:11px;font-weight:600;color:#8a919c;padding:12px 8px 5px;letter-spacing:.04em}
+.it{display:flex;align-items:center;gap:9px;padding:6px 8px;border-radius:6px;font-size:13px;height:30px;color:#3b4250}
+.it .c{margin-left:auto;color:#8a919c;font-size:12px}
+.it.on{background:#e6ecfb;color:#1d3fae;font-weight:600}
+.dot{width:10px;height:10px;border-radius:3px;flex:none}
+.board{flex:1;min-width:0;display:flex;flex-direction:column;background:#fbfbfc}
+.bh{padding:14px 22px 0;background:#fff}
+.bt{display:flex;align-items:center;gap:12px}
+.bt h1{font-size:21px;font-weight:700}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid #d9dde3;border-radius:6px;padding:5px 10px;font-size:12.5px;color:#3b4250;background:#fff}
+.btn{background:#2f5bd8;color:#fff;border-radius:6px;padding:7px 14px;font-weight:600;font-size:12.5px}
+.tabs{display:flex;align-items:center;gap:22px;margin-top:10px;border-bottom:1px solid #e4e6eb}
+.tabs .tab{padding:10px 0 11px;color:#5b6370;font-size:13px;align-self:flex-end}
+.tabs .tab.on{color:#1f2328;font-weight:600;border-bottom:2px solid #2f5bd8;padding-bottom:9px}
+.tabs .tsep{width:1px;height:20px;background:#e4e6eb;margin:0 -6px}
+.tabs .chip.sm{padding:4px 9px;font-size:12px;margin-right:-14px}
+.fl{display:flex;gap:8px;align-items:center;padding:10px 22px;background:#fff;border-bottom:1px solid #e4e6eb}
+.cols{flex:1;display:flex;gap:16px;padding:14px 22px 0;overflow:hidden}
+.col{flex:1;min-width:0;background:#f0f2f5;border-radius:10px;padding:10px 10px 0;overflow:hidden}
+.ch{display:flex;align-items:center;gap:8px;padding:2px 4px 10px;font-weight:700;font-size:13.5px}
+.ch .n{background:#dfe3e9;color:#5b6370;border-radius:9px;padding:1px 8px;font-size:11.5px;font-weight:600}
+.ch .pl{margin-left:auto;color:#8a919c;font-size:17px;font-weight:400}
+.card{background:#fff;border:1px solid #e1e4e8;border-radius:8px;padding:10px 12px;margin-bottom:8px;box-shadow:0 1px 1px rgba(16,24,40,.04)}
+.card .t{font-size:13.5px;font-weight:600;line-height:1.35;color:#1f2328}
+.card .d{font-size:12px;color:#5b6370;margin-top:3px;line-height:1.4}
+.lb{display:inline-block;font-size:10.5px;font-weight:700;border-radius:4px;padding:2px 7px;margin-bottom:6px;margin-right:4px}
+.l-slides{background:#ffedd5;color:#b45309}
+.l-demo{background:#dbeafe;color:#1d4ed8}
+.l-report{background:#ede9fe;color:#6d28d9}
+.l-design{background:#fce7f3;color:#be185d}
+.l-admin{background:#e5e7eb;color:#4b5563}
+.l-team{background:#dcfce7;color:#15803d}
+.ft{display:flex;align-items:center;gap:10px;margin-top:9px;color:#6b7280;font-size:11.5px}
+.ft .own{display:flex;align-items:center;gap:6px;color:#3b4250;font-size:12px}
+.due{display:inline-flex;align-items:center;gap:4px;border-radius:4px;padding:2px 6px;font-size:11.5px;background:#f1f3f6;color:#4b5563}
+.due.soon{background:#fef3c7;color:#92400e}
+.due.today{background:#fee2e2;color:#b91c1c;font-weight:600}
+.ml{margin-left:auto}
+.ico{display:inline-flex;align-items:center;gap:3px}
+.bar{height:5px;border-radius:3px;background:#e5e7eb;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:#2f5bd8;border-radius:3px}
+.done .t{color:#6b7280;font-weight:500}
+.done{padding:8px 12px}
+.ck{width:16px;height:16px;border-radius:50%;background:#16a34a;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.add{color:#6b7280;padding:6px 6px 12px;font-size:12.5px}
+.stack{display:inline-flex}
+.stack .av{border:2px solid #fff;margin-left:-6px}
+.stack .av:first-child{margin-left:0}
+.ft .stack .av{margin-left:-3px;border-width:1.5px}
+.ft .stack .av:first-child{margin-left:0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute">
+ <symbol id="cal" viewBox="0 0 12 12"><rect x="1" y="2" width="10" height="9" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M1 5h10M4 .8v2.4M8 .8v2.4" stroke="currentColor" stroke-width="1.2"/></symbol>
+ <symbol id="cmt" viewBox="0 0 12 12"><path d="M1.5 2h9a.8.8 0 0 1 .8.8v5.6a.8.8 0 0 1-.8.8H5L2.4 11V9.2h-.9a.8.8 0 0 1-.8-.8V2.8a.8.8 0 0 1 .8-.8z" fill="none" stroke="currentColor" stroke-width="1.1"/></symbol>
+ <symbol id="clip" viewBox="0 0 12 12"><path d="M8.5 4.5L5 8a1.4 1.4 0 0 1-2-2l4-4a2.3 2.3 0 0 1 3.3 3.3L6.2 9.4" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/></symbol>
+ <symbol id="chk" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.1"/><path d="M3.5 6l1.8 1.8L8.7 4.3" fill="none" stroke="currentColor" stroke-width="1.2"/></symbol>
+ <symbol id="tick" viewBox="0 0 10 10"><path d="M2.3 5.2l1.8 1.8L7.8 3.2" fill="none" stroke="#fff" stroke-width="1.6"/></symbol>
+</svg>
+<div class="top">
+ <svg width="30" height="30" viewBox="0 0 30 30"><rect x="2" y="2" width="26" height="26" rx="7" fill="#2f5bd8"/><rect x="7" y="8" width="4.5" height="14" rx="1.5" fill="#fff"/><rect x="13" y="8" width="4.5" height="9" rx="1.5" fill="#fff" opacity=".85"/><rect x="19" y="8" width="4.5" height="11.5" rx="1.5" fill="#fff" opacity=".7"/></svg>
+ <span style="font-size:19px">Tasks</span>
+ <span style="color:#c2c7cf;margin:0 4px 0 12px">/</span>
+ <span style="font-size:13px;color:#5b6370">HCI 305 Team 4</span>
+ <span style="flex:1"></span>
+ <div class="srch"><svg width="13" height="13" viewBox="0 0 13 13"><circle cx="5.5" cy="5.5" r="4.2" fill="none" stroke="#8a919c" stroke-width="1.4"/><path d="M8.6 8.6L12 12" stroke="#8a919c" stroke-width="1.5"/></svg>Search tasks<span style="margin-left:auto;border:1px solid #d9dde3;border-radius:4px;padding:0 5px;font-size:11px">⌘K</span></div>
+ <svg width="20" height="20" viewBox="0 0 20 20" style="margin-left:6px"><path d="M10 2.5a5 5 0 0 0-5 5v3.5L3.5 14h13L15 11V7.5a5 5 0 0 0-5-5zM8 16a2 2 0 0 0 4 0" fill="none" stroke="#5b6370" stroke-width="1.5"/><circle cx="15" cy="4.5" r="3" fill="#e11d48"/></svg>
+ <span class="av" style="width:32px;height:32px;background:#c2410c;font-size:12px;margin-left:6px">AC</span>
+</div>
+<div class="main">
+ <div class="side">
+  <div class="it" style="color:#2f5bd8;font-weight:600;border:1px solid #d6def5;background:#fff;justify-content:center;margin-bottom:8px"><span style="font-size:16px;line-height:1">＋</span>New task</div>
+  <div class="it"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M2 7.5L8 2l6 5.5V14H10v-4H6v4H2z" fill="none" stroke="#5b6370" stroke-width="1.3"/></svg>Home</div>
+  <div class="it"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="3" fill="none" stroke="#5b6370" stroke-width="1.3"/><path d="M2.5 14.5c.5-3 2.7-4.5 5.5-4.5s5 1.5 5.5 4.5" fill="none" stroke="#5b6370" stroke-width="1.3"/></svg>My tasks<span class="c">7</span></div>
+  <div class="it"><svg width="16" height="16" viewBox="0 0 16 16"><rect x="1.5" y="2.5" width="13" height="12" rx="2" fill="none" stroke="#5b6370" stroke-width="1.3"/><path d="M1.5 6h13M5 1v3M11 1v3" stroke="#5b6370" stroke-width="1.3"/></svg>Due this week<span class="c">11</span></div>
+  <div class="it"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.4L8 11.2l-3.9 2.2.9-4.4-3.3-3 4.4-.5z" fill="none" stroke="#5b6370" stroke-width="1.3"/></svg>Starred<span class="c">3</span></div>
+  <div class="sh">BOARDS</div>
+  <div class="it on"><span class="dot" style="background:#2f5bd8"></span>StudyBuddy final<span class="c" style="color:#1d3fae">21</span></div>
+  <div class="it"><span class="dot" style="background:#16a34a"></span>Interviews (done)<span class="c">14</span></div>
+  <div class="it"><span class="dot" style="background:#d97706"></span>Prototype v2<span class="c">21</span></div>
+  <div class="it"><span class="dot" style="background:#9333ea"></span>Usability test<span class="c">12</span></div>
+  <div class="sh">PERSONAL</div>
+  <div class="it"><span class="dot" style="background:#0891b2"></span>PSYC 210<span class="c">5</span></div>
+  <div class="it"><span class="dot" style="background:#e11d48"></span>Library desk<span class="c">3</span></div>
+  <div class="it"><span class="dot" style="background:#65a30d"></span>Internship apps<span class="c">6</span></div>
+  <div class="it"><span class="dot" style="background:#64748b"></span>Errands<span class="c">4</span></div>
+  <div class="sh">TEAM</div>
+  <div class="it"><span class="av" style="width:20px;height:20px;background:#c2410c;font-size:8.5px">AC</span>Alice Chen<span class="c">you</span></div>
+  <div class="it"><span class="av" style="width:20px;height:20px;background:#1d4ed8;font-size:8.5px">BK</span>Bob Kim</div>
+  <div class="it"><span class="av" style="width:20px;height:20px;background:#7c3aed;font-size:8.5px">CD</span>Carol Diaz</div>
+  <div class="it" style="color:#8a919c">＋ Invite</div>
+ </div>
+
+ <div class="board">
+  <div class="bh">
+   <div class="bt">
+    <span class="dot" style="background:#2f5bd8;width:14px;height:14px;border-radius:4px"></span>
+    <h1>StudyBuddy final</h1>
+    <svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1.5l1.9 4 4.4.5-3.3 3 .9 4.4L8 11.2l-3.9 2.2.9-4.4-3.3-3 4.4-.5z" fill="#f5b301"/></svg>
+    <span style="color:#5b6370;font-size:12.5px;margin-left:6px">HCI 305 · Presentation Sat Dec 12 · Report due Dec 14</span>
+    <span style="flex:1"></span>
+    <span class="stack"><span class="av" style="width:28px;height:28px;background:#c2410c;font-size:10px">AC</span><span class="av" style="width:28px;height:28px;background:#1d4ed8;font-size:10px">BK</span><span class="av" style="width:28px;height:28px;background:#7c3aed;font-size:10px">CD</span></span>
+    <span class="chip"><svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v8M4 4l3-3 3 3" fill="none" stroke="#3b4250" stroke-width="1.3"/><path d="M4.5 6.5H2v6.5h10V6.5H9.5" fill="none" stroke="#3b4250" stroke-width="1.3"/></svg>Share</span>
+    <span class="btn">＋ Add task</span>
+   </div>
+   <div class="tabs"><span class="tab on">Board</span><span class="tab">List</span><span class="tab">Calendar</span><span class="tab">Timeline</span><span class="tab">Files</span>
+    <span class="tsep"></span>
+    <span class="chip sm"><svg width="13" height="13" viewBox="0 0 13 13"><path d="M1 2h11L8 7v4.5L5 10V7z" fill="none" stroke="#3b4250" stroke-width="1.2"/></svg>Filter</span>
+    <span class="chip sm">Owner: Everyone ▾</span>
+    <span class="chip sm">Label: All ▾</span>
+    <span class="chip sm">Sort: Due date ▾</span>
+    <span style="flex:1"></span>
+    <span style="color:#5b6370;font-size:12px">21 tasks · 11 done · Last update by Bob Kim, 9:14 AM</span>
+   </div>
+  </div>
+  <div class="cols">
+
+   <div class="col">
+    <div class="ch"><span style="width:9px;height:9px;border-radius:50%;border:2px solid #9aa3af"></span>To do<span class="n">6</span><span class="pl">＋</span></div>
+    <div class="card"><span class="lb l-slides">Slides</span><div class="t">Shorten card 2 text on the design goals slide</div>
+     <div class="ft"><span class="own"><span class="av" style="width:20px;height:20px;background:#c2410c;font-size:8.5px">AC</span>Alice</span><span class="due soon"><svg width="11" height="11"><use href="#cal"/></svg>Dec 9</span><span class="ml ico"><svg width="12" height="12"><use href="#cmt"/></svg>1</span></div></div>
+    <div class="card"><span class="lb l-team">Rehearsal</span><div class="t">Full rehearsal with live demo, Room B214</div><div class="d">Thu 4:00 to 6:00 PM. Time the whole talk and each section.</div>
+     <div class="ft"><span class="stack"><span class="av" style="width:20px;height:20px;background:#c2410c;font-size:8.5px">AC</span><span class="av" style="width:20px;height:20px;background:#1d4ed8;font-size:8.5px">BK</span><span class="av" style="width:20px;height:20px;background:#7c3aed;font-size:8.5px">CD</span></span><span class="due soon"><svg width="11" height="11"><use href="#cal"/></svg>Dec 10</span><span class="ml ico"><svg width="12" height="12"><use href="#chk"/></svg>0/6</span><span class="ico"><svg width="12" height="12"><use href="#cmt"/></svg>4</span></div></div>
+    <div class="card"><span class="lb l-slides">Slides</span><span class="lb l-admin">Admin</span><div class="t">Send final slides PDF to Prof. Lee</div>
+     <div class="ft"><span class="own"><span class="av" style="width:20px;height:20px;background:#c2410c;font-size:8.5px">AC</span>Alice</span><span class="due soon"><svg width="11" height="11"><use href="#cal"/></svg>Dec 11, 6:00 PM</span></div></div>
+    <div class="card"><span class="lb l-report">Report</span><div class="t">Write section 4: Design and implementation</div>
+     <div class="ft"><span class="own"><span class="av" style="width:20px;height:20px;background:#1d4ed8;font-size:8.5px">BK</span>Bob</span><span class="due"><svg width="11" height="11"><use href="#cal"/></svg>Dec 13</span><span class="ml ico"><svg width="12" height="12"><use href="#chk"/></svg>0/3</span><span class="ico"><svg width="12" height="12"><use href="#cmt"/></svg>2</span></div></div>
+    <div class="card"><span class="lb l-report">Report</span><div class="t">Add 3 to 4 citations to related work</div>
+     <div class="ft"><span class="own"><span class="av" style="width:20px;height:20px;background:#7c3aed;font-size:8.5px">CD</span>Carol</span><span class="due"><svg width="11" height="11"><use href="#cal"/></svg>Dec 13</span></div></div>
+    <div class="card"><span class="lb l-admin">Admin</span><div class="t">Peer evaluation form</div>
+     <div class="ft"><span class="stack"><span class="av" style="width:20px;height:20px;background:#c2410c;font-size:8.5px">AC</span><span class="av" style="width:20px;height:20px;background:#1d4ed8;font-size:8.5px">BK</span><span class="av" style="width:20px;height:20px;background:#7c3aed;font-size:8.5px">CD</span></span><span class="due"><svg width="11" height="11"><use href="#cal"/></svg>Dec 15</span></div></div>
+   </div>
+
+   <div class="col">
+    <div class="ch"><span style="width:9px;height:9px;border-radius:50%;background:#f59e0b"></span>Doing<span class="n">4</span><span class="pl">＋</span></div>
+    <div class="card" style="border-left:3px solid #ef4444"><span class="lb l-demo">Demo</span><span class="lb l-design">Design</span><div class="t">Review PR #48: long press to assign</div><div class="d">Replaces swipe, which fought the system back gesture.</div>
+     <div class="ft"><span class="own"><span class="av" style="width:20px;height:20px;background:#c2410c;font-size:8.5px">AC</span>Alice</span><span class="due today"><svg width="11" height="11"><use href="#cal"/></svg>Today</span><span class="ml ico"><svg width="12" height="12"><use href="#clip"/></svg>1</span><span class="ico"><svg width="12" height="12"><use href="#cmt"/></svg>3</span></div></div>
+    <div class="card"><span class="lb l-demo">Demo</span><div class="t">Record backup demo video</div><div class="d">demo_backup.mp4, in case campus Wi-Fi drops. First take is up.</div>
+     <div class="ft"><span class="own"><span class="av" style="width:20px;height:20px;background:#1d4ed8;font-size:8.5px">BK</span>Bob</span><span class="due soon"><svg width="11" height="11"><use href="#cal"/></svg>Dec 8</span><span class="ml ico"><svg width="12" height="12"><use href="#clip"/></svg>1</span><span class="ico"><svg width="12" height="12"><use href="#cmt"/></svg>2</span></div></div>
+    <div class="card"><span class="lb l-slides">Slides</span><div class="t">Finish slides 9 to 14</div><div class="d">Demo cue slide, What we learned, and the closing slide.</div>
+     <div class="ft"><span class="own"><span class="av" style="width:20px;height:20px;background:#c2410c;font-size:8.5px">AC</span>Alice</span><span class="due soon"><svg width="11" height="11"><use href="#cal"/></svg>Dec 9</span><span class="ml ico"><svg width="12" height="12"><use href="#chk"/></svg>3/6</span></div>
+     <div class="bar"><i style="width:50%"></i></div></div>
+    <div class="card"><span class="lb l-report">Report</span><div class="t">Final report draft, sections 1 to 3</div><div class="d">2,814 of 3,500 to 4,500 words.</div>
+     <div class="ft"><span class="own"><span class="av" style="width:20px;height:20px;background:#7c3aed;font-size:8.5px">CD</span>Carol</span><span class="due"><svg width="11" height="11"><use href="#cal"/></svg>Dec 13</span><span class="ml ico"><svg width="12" height="12"><use href="#cmt"/></svg>2</span></div>
+     <div class="bar"><i style="width:68%;background:#7c3aed"></i></div></div>
+    <div class="add">＋ Add task</div>
+   </div>
+
+   <div class="col">
+    <div class="ch"><span class="ck" style="width:13px;height:13px"><svg width="9" height="9"><use href="#tick"/></svg></span>Done<span class="n">11</span><span class="pl">⋯</span></div>
+    <div class="card done"><div class="ft" style="margin-top:0"><span class="ck"><svg width="10" height="10"><use href="#tick"/></svg></span><span class="t" style="font-size:13px">Push build 41 to the lab iPad</span><span class="ml own"><span class="av" style="width:20px;height:20px;background:#1d4ed8;font-size:8.5px">BK</span></span><span>Today</span></div></div>
+    <div class="card done"><div class="ft" style="margin-top:0"><span class="ck"><svg width="10" height="10"><use href="#tick"/></svg></span><span class="t" style="font-size:13px">Slides 1 to 8</span><span class="ml own"><span class="av" style="width:20px;height:20px;background:#c2410c;font-size:8.5px">AC</span></span><span>Dec 6</span></div></div>
+    <div class="card done"><div class="ft" style="margin-top:0"><span class="ck"><svg width="10" height="10"><use href="#tick"/></svg></span><span class="t" style="font-size:13px">P3 quote on the design goals slide</span><span class="ml own"><span class="av" style="width:20px;height:20px;background:#7c3aed;font-size:8.5px">CD</span></span><span>Dec 6</span></div></div>
+    <div class="card done"><div class="ft" style="margin-top:0"><span class="ck"><svg width="10" height="10"><use href="#tick"/></svg></span><span class="t" style="font-size:13px">Pick interview quotes for slides</span><span class="ml own"><span class="av" style="width:20px;height:20px;background:#7c3aed;font-size:8.5px">CD</span></span><span>Dec 3</span></div></div>
+    <div class="card done"><div class="ft" style="margin-top:0"><span class="ck"><svg width="10" height="10"><use href="#tick"/></svg></span><span class="t" style="font-size:13px">Usability test report</span><span class="ml own"><span class="av" style="width:20px;height:20px;background:#7c3aed;font-size:8.5px">CD</span></span><span>Nov 20</span></div></div>
+    <div class="card done"><div class="ft" style="margin-top:0"><span class="ck"><svg width="10" height="10"><use href="#tick"/></svg></span><span class="t" style="font-size:13px">Interactive prototype v2</span><span class="ml own"><span class="av" style="width:20px;height:20px;background:#1d4ed8;font-size:8.5px">BK</span></span><span>Nov 6</span></div></div>
+    <div class="card done"><div class="ft" style="margin-top:0"><span class="ck"><svg width="10" height="10"><use href="#tick"/></svg></span><span class="t" style="font-size:13px">Book Room B214 for rehearsal</span><span class="ml own"><span class="av" style="width:20px;height:20px;background:#c2410c;font-size:8.5px">AC</span></span><span>Oct 30</span></div></div>
+    <div class="card done"><div class="ft" style="margin-top:0"><span class="ck"><svg width="10" height="10"><use href="#tick"/></svg></span><span class="t" style="font-size:13px">Interview findings and design goals</span><span class="ml own"><span class="av" style="width:20px;height:20px;background:#c2410c;font-size:8.5px">AC</span></span><span>Oct 21</span></div></div>
+    <div class="card done"><div class="ft" style="margin-top:0"><span class="ck"><svg width="10" height="10"><use href="#tick"/></svg></span><span class="t" style="font-size:13px">Interview plan and consent form</span><span class="ml own"><span class="av" style="width:20px;height:20px;background:#7c3aed;font-size:8.5px">CD</span></span><span>Oct 7</span></div></div>
+    <div class="card done"><div class="ft" style="margin-top:0"><span class="ck"><svg width="10" height="10"><use href="#tick"/></svg></span><span class="t" style="font-size:13px">Talk outline: who presents what</span><span class="ml own"><span class="av" style="width:20px;height:20px;background:#7c3aed;font-size:8.5px">CD</span></span><span>Oct 6</span></div></div>
+    <div class="card done"><div class="ft" style="margin-top:0"><span class="ck"><svg width="10" height="10"><use href="#tick"/></svg></span><span class="t" style="font-size:13px">Team formation and project pitch</span><span class="ml own"><span class="av" style="width:20px;height:20px;background:#1d4ed8;font-size:8.5px">BK</span></span><span>Sep 23</span></div></div>
+    <div class="add">Archive done tasks</div>
+   </div>
+
+  </div>
+ </div>
+</div>
+</body></html>
